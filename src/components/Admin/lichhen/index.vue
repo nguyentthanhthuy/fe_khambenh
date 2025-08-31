@@ -59,11 +59,14 @@
                                     <td class="align-middle text-center">{{ formatThoiGian(value.thoi_gian_bat_dau, value.thoi_gian_ket_thuc) }}</td>
                                     <td class="align-middle">{{ value.ly_do_kham }}</td>
                                     <td class="align-middle text-center">
-                                        <button v-if="value.tinh_trang === 0" class="btn btn-warning" style="width: 120px;" @click="changeStatus(value)">Chờ xác nhận</button>
-                                        <button v-else-if="value.tinh_trang === 1" class="btn btn-primary" style="width: 120px;" @click="changeStatus(value)">Đã xác nhận</button>
-                                        <button v-else-if="value.tinh_trang === 2" class="btn btn-danger" style="width: 120px;" @click="changeStatus(value)">Đã huỷ</button>
-                                        <button v-else-if="value.tinh_trang === 3" class="btn btn-success" style="width: 120px;" @click="changeStatus(value)">Hoàn thành</button>
-                                        <button v-else class="btn btn-secondary" style="width: 120px;" disabled>Không xác định</button>
+                                        <button v-if="value.tinh_trang == 0" class="btn btn-warning" style="width: 120px;" @click="changeStatus(value)">Chờ xác nhận</button>
+                                        <button v-else-if="value.tinh_trang == 1" class="btn btn-primary" style="width: 120px;" 
+                                        data-bs-toggle="modal"
+                                            data-bs-target="#donThuocModal" 
+                                            @click="Object.assign(don_thuoc_data, { id: value.id_chi_tiet, don_thuoc: '', chuan_doan: '', ghi_chu: '' })"
+                                            >Đã xác nhận</button>
+                                        <button v-else-if="value.tinh_trang == 2" class="btn btn-danger" style="width: 120px;" @click="changeStatus(value)">Đã huỷ</button>
+                                        <button v-else-if="value.tinh_trang == 3" class="btn btn-success" style="width: 120px;" @click="changeStatus(value)">Hoàn thành</button>
                                     </td>
                                     <td class="align-middle text-center d-flex">
                                         <button v-if="value.tinh_trang == 0" data-bs-toggle="modal"
@@ -414,8 +417,7 @@ export default {
                 });
         },
         changeStatus(value) {
-            // Gửi đúng ID phiếu theo BE
-            baseRequestAdmin.post('admin/lich-hen/change-status', { id: value.id })
+            baseRequestAdmin.post('admin/lich-hen/change-status', value)
                 .then((res) => {
                     if (res.data.status) {
                         this.$toast.success(res.data.message);
@@ -425,11 +427,10 @@ export default {
                     }
                 })
                 .catch((res) => {
-                    const list = res?.response?.data?.errors
-                        ? Object.values(res.response.data.errors)
-                        : [];
-                    if (list.length) list.forEach((v) => this.$toast.error(v[0]));
-                    else if (res?.response?.data?.message) this.$toast.error(res.response.data.message);
+                    const list = Object.values(res.response.data.errors);
+                    list.forEach((v) => {
+                        this.$toast.error(v[0]);
+                    });
                 });
         },
         loadBenhNhan() {
@@ -540,7 +541,7 @@ export default {
         },
         hoanThanhLichHen() {
             const payload = {
-                id: this.chi_tiet_lich_hen.id_chi_tiet,
+                id: this.don_thuoc_data.id || this.chi_tiet_lich_hen.id_chi_tiet,
                 don_thuoc: this.don_thuoc_data.don_thuoc,
                 chuan_doan: this.don_thuoc_data.chuan_doan,
                 ghi_chu: this.don_thuoc_data.ghi_chu,
