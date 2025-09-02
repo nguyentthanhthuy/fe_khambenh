@@ -27,7 +27,8 @@
                                     </h6>
                                 </div>
                                 <div class="card-body">
-                                    <select class="form-select" v-model="filter_bac_si" required>
+                                    <select class="form-select" v-model="filter_bac_si" @change="filterByBacSi" required>
+                                        <option value="">Tất cả bác sĩ</option>
                                         <option v-for="value in list_bac_si" :key="value.id" :value="value.id">
                                             {{ value.ho_ten }}
                                         </option>
@@ -84,25 +85,25 @@
                                     <div class="mb-2">
                                         <div class="d-flex justify-content-between">
                                             <span class="small">Tổng số ca:</span>
-                                            <strong class="text-primary">2</strong>
+                                            <strong class="text-primary">{{ thongKeLich.tongSoCa }}</strong>
                                         </div>
                                     </div>
                                     <div class="mb-2">
                                         <div class="d-flex justify-content-between">
                                             <span class="small">Ca sáng:</span>
-                                            <strong class="text-success">1</strong>
+                                            <strong class="text-success">{{ thongKeLich.caSang }}</strong>
                                         </div>
                                     </div>
                                     <div class="mb-2">
                                         <div class="d-flex justify-content-between">
                                             <span class="small">Ca chiều:</span>
-                                            <strong class="text-info">1</strong>
+                                            <strong class="text-info">{{ thongKeLich.caChieu }}</strong>
                                         </div>
                                     </div>
                                     <div>
                                         <div class="d-flex justify-content-between">
                                             <span class="small">Ca tối:</span>
-                                            <strong class="text-warning">0</strong>
+                                            <strong class="text-warning">{{ thongKeLich.caToi }}</strong>
                                         </div>
                                     </div>
                                 </div>
@@ -127,20 +128,20 @@
                                     <div class="row mb-3">
                                         <div class="col-md-3">
                                             <label class="form-label small">Từ ngày</label>
-                                            <input type="date" class="form-control form-control-sm">
+                                            <input type="date" class="form-control form-control-sm" v-model="tim_kiem.tu_ngay">
                                         </div>
                                         <div class="col-md-3">
                                             <label class="form-label small">Đến ngày</label>
-                                            <input type="date" class="form-control form-control-sm">
+                                            <input type="date" class="form-control form-control-sm" v-model="tim_kiem.den_ngay">
                                         </div>
                                         <div class="col-md-3">
                                             <label class="form-label small">Từ khóa</label>
                                             <input type="text" class="form-control form-control-sm"
-                                                placeholder="Tên bác sĩ...">
+                                                placeholder="Tên bác sĩ..." v-model="tim_kiem.noi_dung">
                                         </div>
                                         <div class="col-md-3">
                                             <label class="form-label small">&nbsp;</label>
-                                            <button class="btn btn-primary btn-sm w-100">
+                                            <button class="btn btn-primary btn-sm w-100" @click="timKiemLichLamViec()">
                                                 <i class="bx bx-search me-1"></i>Tìm kiếm
                                             </button>
                                         </div>
@@ -161,13 +162,7 @@
                                                 </tr>
                                             </thead>
                                             <tbody>
-                                                <tr v-if="!list_lich_lam_viec || list_lich_lam_viec.length === 0">
-                                                    <td colspan="7" class="text-center py-4 text-muted">
-                                                        <i class="bx bx-calendar-x font-35 d-block mb-2"></i>
-                                                        Không có dữ liệu lịch làm việc
-                                                    </td>
-                                                </tr>
-                                                <tr v-else v-for="(value, index) in paged_lich_lam_viec" :key="index">
+                                                <tr v-for="(value, index) in paged_lich_lam_viec" :key="index">
                                                     <td class="text-center align-middle">{{ (page - 1) * per_page +
                                                         index + 1 }}</td>
                                                     <td class="align-middle">{{ value.ho_ten }}</td>
@@ -179,7 +174,7 @@
                                                         }}</div>
                                                     </td>
                                                     <td class="text-center">
-                                                        <span class="badge bg-success">Đang mở</span>
+                                                        <button class="btn btn-success w-100">Đang mở</button>
                                                     </td>
                                                     <td class="text-center align-middle">
                                                         <div class="d-flex justify-content-center">
@@ -211,10 +206,10 @@
                                     <!-- Phân trang -->
                                     <div class="d-flex justify-content-between align-items-center mt-3">
                                         <div class="text-muted">
-                                            Hiển thị {{ list_lich_lam_viec.length === 0 ? 0 : ((page - 1) * per_page +
+                                            Hiển thị {{ filtered_lich_lam_viec.length === 0 ? 0 : ((page - 1) * per_page +
                                             1) }} -
-                                            {{ Math.min(page * per_page, list_lich_lam_viec.length) }}
-                                            của {{ list_lich_lam_viec.length }} kết quả
+                                            {{ Math.min(page * per_page, filtered_lich_lam_viec.length) }}
+                                            của {{ filtered_lich_lam_viec.length }} kết quả
                                         </div>
                                         <nav>
                                             <ul class="pagination pagination-sm mb-0">
@@ -259,29 +254,29 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="mb-3">
-                                <label class="form-label">Bác sĩ</label>
-                                <select class="form-select" required>
-                                    <option>-- Chọn bác sĩ --</option>
-                                    <option>Bs. Nguyễn Văn A - Chuyên khoa Nội</option>
-                                    <option>Bs. Trần Thị B - Chuyên khoa Nhi</option>
+                                <label class="form-label">Bác sĩ <span class="text-danger">*</span></label>
+                                <select class="form-select" v-model="create_lich_lam_viec.id_bac_si" required>
+                                    <option value="">-- Chọn bác sĩ --</option>
+                                    <option v-for="value in list_bac_si" :key="value.id" :value="value.id">
+                                        {{ value.ho_ten }} - {{ value.chuc_danh }}
+                                    </option>
                                 </select>
                             </div>
                             <div class="mb-3">
-                                <label class="form-label">Ngày làm việc</label>
-                                <input type="date" class="form-control" required>
+                                <label class="form-label">Ngày làm việc <span class="text-danger">*</span></label>
+                                <input type="date" class="form-control" v-model="create_lich_lam_viec.ngay_lam_viec" required>
                             </div>
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="mb-3">
-                                        <label class="form-label">Giờ bắt đầu</label>
-                                        <input type="time" class="form-control" required>
+                                        <label class="form-label">Giờ bắt đầu <span class="text-danger">*</span></label>
+                                        <input type="time" class="form-control" v-model="create_lich_lam_viec.thoi_gian_bat_dau" required>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="mb-3">
-                                        <label class="form-label">Giờ kết thúc <span
-                                                class="text-danger">*</span></label>
-                                        <input type="time" class="form-control" required>
+                                        <label class="form-label">Giờ kết thúc <span class="text-danger">*</span></label>
+                                        <input type="time" class="form-control" v-model="create_lich_lam_viec.thoi_gian_ket_thuc" required>
                                     </div>
                                 </div>
                             </div>
@@ -290,15 +285,15 @@
                             <div class="mb-3">
                                 <label class="form-label">Chia ca tự động</label>
                                 <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" id="chiaCaTuDong">
+                                    <input class="form-check-input" type="checkbox" id="chiaCaTuDong" v-model="create_lich_lam_viec.tu_dong_chia_ca">
                                     <label class="form-check-label" for="chiaCaTuDong">
                                         Bật chia ca tự động
                                     </label>
                                 </div>
                             </div>
-                            <div class="mb-3" id="thoiGianCa" style="display: none;">
+                            <div class="mb-3" v-show="create_lich_lam_viec.tu_dong_chia_ca">
                                 <label class="form-label">Thời gian mỗi ca</label>
-                                <select class="form-select">
+                                <select class="form-select" v-model="create_lich_lam_viec.thoi_gian_moi_ca">
                                     <option value="30">30 phút</option>
                                     <option value="45">45 phút</option>
                                     <option value="60">60 phút</option>
@@ -326,7 +321,7 @@
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
                         <i class="bx bx-x me-1"></i>Đóng
                     </button>
-                    <button type="button" class="btn btn-primary">
+                    <button type="button" class="btn btn-primary" @click="themLichLamViec()">
                         <i class='bx bx-save me-1'></i>Thêm mới
                     </button>
                 </div>
@@ -348,63 +343,62 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="mb-3">
-                                <label class="form-label">Bác sĩ</label>
-                                <select class="form-select" required>
+                                <label class="form-label">Bác sĩ <span class="text-danger">*</span></label>
+                                <select class="form-select" v-model="create_nhieu_ngay.id_bac_si" required>
                                     <option value="">-- Chọn bác sĩ --</option>
-                                    <option>Bs. Nguyễn Văn A - Chuyên khoa Nội</option>
-                                    <option>Bs. Trần Thị B - Chuyên khoa Nhi</option>
+                                    <option v-for="value in list_bac_si" :key="value.id" :value="value.id">
+                                        {{ value.ho_ten }} - {{ value.chuc_danh }}
+                                    </option>
                                 </select>
                             </div>
                             <div class="mb-3">
-                                <label class="form-label">Từ ngày</label>
-                                <input type="date" class="form-control" required>
+                                <label class="form-label">Từ ngày <span class="text-danger">*</span></label>
+                                <input type="date" class="form-control" v-model="create_nhieu_ngay.ngay_bat_dau" required>
                             </div>
                             <div class="mb-3">
-                                <label class="form-label">Đến ngày</label>
-                                <input type="date" class="form-control" required>
+                                <label class="form-label">Đến ngày <span class="text-danger">*</span></label>
+                                <input type="date" class="form-control" v-model="create_nhieu_ngay.ngay_ket_thuc" required>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="mb-3">
-                                <label class="form-label">Chọn các ngày trong tuần</label>
+                                <label class="form-label">Chọn các ngày trong tuần <span class="text-danger">*</span></label>
                                 <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" id="thu2">
+                                    <input class="form-check-input" type="checkbox" id="thu2" value="1" v-model="create_nhieu_ngay.thu_trong_tuan">
                                     <label class="form-check-label" for="thu2">Thứ 2</label>
                                 </div>
                                 <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" id="thu3">
+                                    <input class="form-check-input" type="checkbox" id="thu3" value="2" v-model="create_nhieu_ngay.thu_trong_tuan">
                                     <label class="form-check-label" for="thu3">Thứ 3</label>
                                 </div>
                                 <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" id="thu4">
+                                    <input class="form-check-input" type="checkbox" id="thu4" value="3" v-model="create_nhieu_ngay.thu_trong_tuan">
                                     <label class="form-check-label" for="thu4">Thứ 4</label>
                                 </div>
                                 <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" id="thu5">
+                                    <input class="form-check-input" type="checkbox" id="thu5" value="4" v-model="create_nhieu_ngay.thu_trong_tuan">
                                     <label class="form-check-label" for="thu5">Thứ 5</label>
                                 </div>
                                 <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" id="thu6">
+                                    <input class="form-check-input" type="checkbox" id="thu6" value="5" v-model="create_nhieu_ngay.thu_trong_tuan">
                                     <label class="form-check-label" for="thu6">Thứ 6</label>
                                 </div>
                                 <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" id="thu7">
+                                    <input class="form-check-input" type="checkbox" id="thu7" value="6" v-model="create_nhieu_ngay.thu_trong_tuan">
                                     <label class="form-check-label" for="thu7">Thứ 7</label>
                                 </div>
                                 <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" id="chunhat">
+                                    <input class="form-check-input" type="checkbox" id="chunhat" value="0" v-model="create_nhieu_ngay.thu_trong_tuan">
                                     <label class="form-check-label" for="chunhat">Chủ nhật</label>
                                 </div>
                             </div>
                             <div class="mb-3">
-                                <label class="form-label">Ca làm việc</label>
-                                <select class="form-select" required>
-                                    <option value="">-- Chọn ca làm việc --</option>
-                                    <option value="1">Ca sáng (8:00 - 12:00)</option>
-                                    <option value="2">Ca chiều (13:00 - 17:00)</option>
-                                    <option value="3">Ca tối (18:00 - 21:00)</option>
-                                    <option value="4">Ca toàn ngày (8:00 - 17:00)</option>
-                                </select>
+                                <label class="form-label">Giờ bắt đầu <span class="text-danger">*</span></label>
+                                <input type="time" class="form-control" v-model="create_nhieu_ngay.thoi_gian_bat_dau" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Giờ kết thúc <span class="text-danger">*</span></label>
+                                <input type="time" class="form-control" v-model="create_nhieu_ngay.thoi_gian_ket_thuc" required>
                             </div>
                         </div>
                     </div>
@@ -435,7 +429,7 @@
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
                         <i class="bx bx-x me-1"></i>Đóng
                     </button>
-                    <button type="button" class="btn btn-success">
+                    <button type="button" class="btn btn-success" @click="taoLichHangLoat()">
                         <i class='bx bx-save me-1'></i>Tạo lịch làm việc
                     </button>
                 </div>
@@ -457,14 +451,14 @@
                     <div class="row">
                         <div class="col-md-6">
                             <h6 class="text-primary">Thông tin bác sĩ</h6>
-                            <p><strong>Họ tên:</strong> Bs. Nguyễn Văn A</p>
-                            <p><strong>Chuyên khoa:</strong> Nội khoa</p>
-                            <p><strong>Phòng khám:</strong> Phòng 101</p>
+                            <p><strong>Họ tên:</strong> {{ view_lich_lam_viec.ho_ten || '-' }}</p>
+                            <p><strong>Chuyên khoa:</strong> {{ view_lich_lam_viec.chuc_danh || '-' }}</p>
+                            <p><strong>ID:</strong> {{ view_lich_lam_viec.id_bac_si || '-' }}</p>
                         </div>
                         <div class="col-md-6">
                             <h6 class="text-success">Thông tin lịch</h6>
-                            <p><strong>Ngày:</strong> 01/03/2024</p>
-                            <p><strong>Ca:</strong> Ca sáng (8:00 - 12:00)</p>
+                            <p><strong>Ngày:</strong> {{ formatDate(view_lich_lam_viec.ngay_lam_viec) }}</p>
+                            <p><strong>Ca:</strong> {{ getCaLamViec(view_lich_lam_viec.thoi_gian_bat_dau) }} ({{ view_lich_lam_viec.thoi_gian_bat_dau }} - {{ view_lich_lam_viec.thoi_gian_ket_thuc }})</p>
                             <p><strong>Trạng thái:</strong> <span class="badge bg-success">Đang mở</span></p>
                         </div>
                     </div>
@@ -508,10 +502,10 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
-                    <button type="button" class="btn btn-warning">
+                    <button type="button" class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#capNhatLichModal" @click="Object.assign(edit_lich_lam_viec, view_lich_lam_viec)" data-bs-dismiss="modal">
                         <i class="bx bx-edit me-1"></i>Sửa
                     </button>
-                    <button type="button" class="btn btn-danger">
+                    <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#xoaLichModal" @click="Object.assign(delete_lich_lam_viec, view_lich_lam_viec)" data-bs-dismiss="modal">
                         <i class="bx bx-trash me-1"></i>Xóa
                     </button>
                 </div>
@@ -537,15 +531,15 @@
                             </h6>
                             <div class="mb-3">
                                 <label class="form-label fw-bold">Họ tên:</label>
-                                <p class="mb-0">Bs. Nguyễn Văn A</p>
+                                <p class="mb-0">{{ view_lich_lam_viec.ho_ten || '-' }}</p>
                             </div>
                             <div class="mb-3">
                                 <label class="form-label fw-bold">Chức danh:</label>
-                                <p class="mb-0">Chuyên khoa Nội</p>
+                                <p class="mb-0">{{ view_lich_lam_viec.chuc_danh || '-' }}</p>
                             </div>
                             <div class="mb-3">
                                 <label class="form-label fw-bold">ID bác sĩ:</label>
-                                <p class="mb-0">1</p>
+                                <p class="mb-0">{{ view_lich_lam_viec.id_bac_si || '-' }}</p>
                             </div>
                         </div>
                         <div class="col-md-6">
@@ -554,20 +548,20 @@
                             </h6>
                             <div class="mb-3">
                                 <label class="form-label fw-bold">Ngày làm việc:</label>
-                                <p class="mb-0">01/09/2025 <span class="badge bg-secondary ms-2">Thứ 2</span></p>
+                                <p class="mb-0">{{ formatDate(view_lich_lam_viec.ngay_lam_viec) }} <span class="badge bg-secondary ms-2">{{ getThuTrongTuan(view_lich_lam_viec.ngay_lam_viec) }}</span></p>
                             </div>
                             <div class="mb-3">
                                 <label class="form-label fw-bold">Thời gian:</label>
                                 <p class="mb-0">
-                                    <span class="badge bg-info">08:00:00</span>
+                                    <span class="badge bg-info">{{ view_lich_lam_viec.thoi_gian_bat_dau || '-' }}</span>
                                     <span class="text-muted mx-2">đến</span>
-                                    <span class="badge bg-warning">12:00:00</span>
+                                    <span class="badge bg-warning">{{ view_lich_lam_viec.thoi_gian_ket_thuc || '-' }}</span>
                                 </p>
                             </div>
                             <div class="mb-3">
                                 <label class="form-label fw-bold">Ca làm việc:</label>
                                 <p class="mb-0">
-                                    <span class="badge bg-success">Ca sáng</span>
+                                    <span class="badge" :class="getCaLamViecClass(view_lich_lam_viec.thoi_gian_bat_dau)">{{ getCaLamViec(view_lich_lam_viec.thoi_gian_bat_dau) }}</span>
                                 </p>
                             </div>
                         </div>
@@ -584,17 +578,17 @@
                                 <div class="col-md-6">
                                     <div class="mb-3">
                                         <label class="form-label fw-bold">ID lịch:</label>
-                                        <p class="mb-0">101</p>
+                                        <p class="mb-0">{{ view_lich_lam_viec.id || '-' }}</p>
                                     </div>
                                     <div class="mb-3">
                                         <label class="form-label fw-bold">Ngày tạo:</label>
-                                        <p class="mb-0">25/08/2025</p>
+                                        <p class="mb-0">{{ formatDate(view_lich_lam_viec.created_at) || '-' }}</p>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="mb-3">
                                         <label class="form-label fw-bold">Ngày cập nhật:</label>
-                                        <p class="mb-0">26/08/2025</p>
+                                        <p class="mb-0">{{ formatDate(view_lich_lam_viec.updated_at) || '-' }}</p>
                                     </div>
                                     <div class="mb-3">
                                         <label class="form-label fw-bold">Trạng thái:</label>
@@ -611,7 +605,7 @@
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
                         <i class="bx bx-x me-1"></i>Đóng
                     </button>
-                    <button type="button" class="btn btn-warning">
+                    <button type="button" class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#capNhatLichModal" @click="Object.assign(edit_lich_lam_viec, view_lich_lam_viec)" data-bs-dismiss="modal">
                         <i class="bx bx-edit me-1"></i>Sửa
                     </button>
                 </div>
@@ -634,16 +628,18 @@
                         <div class="col-md-6">
                             <div class="mb-3">
                                 <label class="form-label">Bác sĩ</label>
-                                <select class="form-select" v-model="edit_lich_lam_viec.id_bac_si" required>
-                                    <option v-for="value in list_lich_lam_viec" :key="value.id" :value="value.id">
+                                <select class="form-select" v-model="edit_lich_lam_viec.id_bac_si" required disabled>
+                                    <option v-for="value in list_bac_si" :key="value.id" :value="value.id">
                                         {{ value.ho_ten }} - {{ value.chuc_danh }}
                                     </option>
                                 </select>
+                                <small class="text-muted">Không thể thay đổi bác sĩ khi sửa lịch</small>
                             </div>
                             <div class="mb-3">
                                 <label class="form-label">Ngày làm việc</label>
-                                <input type="date" class="form-control" required
+                                <input type="date" class="form-control" required disabled
                                     v-model="edit_lich_lam_viec.ngay_lam_viec">
+                                <small class="text-muted">Không thể thay đổi ngày khi sửa lịch</small>
                             </div>
                         </div>
                         <div class="col-md-6">
@@ -671,7 +667,7 @@
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
                         <i class="bx bx-x me-1"></i>Đóng
                     </button>
-                    <button type="button" class="btn btn-warning">
+                    <button type="button" class="btn btn-warning" @click="capNhatLichLamViec()">
                         <i class='bx bx-save me-1'></i>Cập Nhật
                     </button>
                 </div>
@@ -697,10 +693,20 @@
                             </div>
                         </div>
                     </div>
+                    
+                    <div class="card">
+                        <div class="card-body">
+                            <h6 class="card-title">Thông tin lịch làm việc sẽ xóa:</h6>
+                            <p><strong>Bác sĩ:</strong> {{ delete_lich_lam_viec.ho_ten || '-' }}</p>
+                            <p><strong>Ngày:</strong> {{ formatDate(delete_lich_lam_viec.ngay_lam_viec) }}</p>
+                            <p><strong>Thời gian:</strong> {{ delete_lich_lam_viec.thoi_gian_bat_dau }} - {{ delete_lich_lam_viec.thoi_gian_ket_thuc }}</p>
+                            <p><strong>Ca:</strong> {{ getCaLamViec(delete_lich_lam_viec.thoi_gian_bat_dau) }}</p>
+                        </div>
+                    </div>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
-                    <button type="button" class="btn btn-danger">
+                    <button type="button" class="btn btn-danger" @click="xoaLichLamViec()">
                         Xác Nhận
                     </button>
                 </div>
@@ -721,6 +727,35 @@ export default {
             view_lich_lam_viec: {},
             edit_lich_lam_viec: {},
             delete_lich_lam_viec: {},
+            
+            filter_bac_si: '',
+
+            // Dữ liệu tìm kiếm
+            tim_kiem: {
+                noi_dung: '',
+                tu_ngay: '',
+                den_ngay: ''
+            },
+
+            // Dữ liệu thêm mới
+            create_lich_lam_viec: {
+                id_bac_si: '',
+                ngay_lam_viec: '',
+                thoi_gian_bat_dau: '',
+                thoi_gian_ket_thuc: '',
+                tu_dong_chia_ca: false,
+                thoi_gian_moi_ca: 30
+            },
+
+            // Dữ liệu tạo nhiều ngày
+            create_nhieu_ngay: {
+                id_bac_si: '',
+                ngay_bat_dau: '',
+                ngay_ket_thuc: '',
+                thu_trong_tuan: [],
+                thoi_gian_bat_dau: '',
+                thoi_gian_ket_thuc: ''
+            },
 
             page: 1,
             per_page: 50
@@ -728,11 +763,17 @@ export default {
     },
     computed: {
         totalPages() {
-            return Math.max(1, Math.ceil(this.list_lich_lam_viec.length / this.per_page));
+            return Math.max(1, Math.ceil(this.filtered_lich_lam_viec.length / this.per_page));
+        },
+        filtered_lich_lam_viec() {
+            if (!this.filter_bac_si) {
+                return this.list_lich_lam_viec;
+            }
+            return this.list_lich_lam_viec.filter(lich => lich.id_bac_si == this.filter_bac_si);
         },
         paged_lich_lam_viec() {
             const start = (this.page - 1) * this.per_page;
-            return this.list_lich_lam_viec.slice(start, start + this.per_page);
+            return this.filtered_lich_lam_viec.slice(start, start + this.per_page);
         },
         pageNumbers() {
             const pages = [];
@@ -750,6 +791,38 @@ export default {
             if (current < total - 3) pages.push('...');
             pages.push(total);
             return pages;
+        },
+        thongKeLich() {
+            const today = new Date();
+            const currentMonth = today.getMonth();
+            const currentYear = today.getFullYear();
+            
+            const lichThangNay = this.list_lich_lam_viec.filter(lich => {
+                const ngayLamViec = new Date(lich.ngay_lam_viec);
+                return ngayLamViec.getMonth() === currentMonth && ngayLamViec.getFullYear() === currentYear;
+            });
+
+            const caSang = lichThangNay.filter(lich => {
+                const gio = parseInt(lich.thoi_gian_bat_dau.split(':')[0]);
+                return gio >= 6 && gio < 12;
+            }).length;
+
+            const caChieu = lichThangNay.filter(lich => {
+                const gio = parseInt(lich.thoi_gian_bat_dau.split(':')[0]);
+                return gio >= 12 && gio < 18;
+            }).length;
+
+            const caToi = lichThangNay.filter(lich => {
+                const gio = parseInt(lich.thoi_gian_bat_dau.split(':')[0]);
+                return gio >= 18;
+            }).length;
+
+            return {
+                tongSoCa: lichThangNay.length,
+                caSang,
+                caChieu,
+                caToi
+            };
         }
     },
     mounted() {
@@ -788,9 +861,170 @@ export default {
                         this.$toast.error(v[0]);
                     });
                 });
+        },
+        timKiemLichLamViec() {
+            baseRequestAdmin.post('admin/lich-lam-viec/tim-kiem', this.tim_kiem)
+                .then((res) => {
+                    if (res.data.status) {
+                        this.list_lich_lam_viec = res.data.data;
+                        this.$toast.success(res.data.message);
+                    } else {
+                        this.$toast.error(res.data.message);
+                    }
+                })
+                .catch((res) => {
+                    const list = Object.values(res.response.data.errors);
+                    list.forEach((v) => {
+                        this.$toast.error(v[0]);
+                    });
+                });
+        },
+        themLichLamViec() {
+            if (!this.create_lich_lam_viec.id_bac_si || !this.create_lich_lam_viec.ngay_lam_viec || 
+                !this.create_lich_lam_viec.thoi_gian_bat_dau || !this.create_lich_lam_viec.thoi_gian_ket_thuc) {
+                this.$toast.error('Vui lòng nhập đầy đủ thông tin bắt buộc!');
+                return;
+            }
 
-        }
-    },
+            baseRequestAdmin.post('admin/lich-lam-viec/create', this.create_lich_lam_viec)
+                .then((res) => {
+                    if (res.data.status) {
+                        this.$toast.success(res.data.message);
+                        this.LoadDataLichLamViec();
+                        // Reset form
+                        this.create_lich_lam_viec = {
+                            id_bac_si: '',
+                            ngay_lam_viec: '',
+                            thoi_gian_bat_dau: '',
+                            thoi_gian_ket_thuc: '',
+                            tu_dong_chia_ca: false,
+                            thoi_gian_moi_ca: 30
+                        };
+                        // Đóng modal
+                        document.getElementById('themLichModal').querySelector('.btn-close').click();
+                    } else {
+                        this.$toast.error(res.data.message);
+                    }
+                })
+                .catch((res) => {
+                    const list = Object.values(res.response.data.errors);
+                    list.forEach((v) => {
+                        this.$toast.error(v[0]);
+                    });
+                });
+        },
+        capNhatLichLamViec() {
+            if (!this.edit_lich_lam_viec.thoi_gian_bat_dau || !this.edit_lich_lam_viec.thoi_gian_ket_thuc) {
+                this.$toast.error('Vui lòng nhập đầy đủ thông tin!');
+                return;
+            }
+
+            baseRequestAdmin.post('admin/lich-lam-viec/update', this.edit_lich_lam_viec)
+                .then((res) => {
+                    if (res.data.status) {
+                        this.$toast.success(res.data.message);
+                        this.LoadDataLichLamViec();
+                        this.edit_lich_lam_viec = {};
+                        // Đóng modal
+                        document.getElementById('capNhatLichModal').querySelector('.btn-close').click();
+                    } else {
+                        this.$toast.error(res.data.message);
+                    }
+                })
+                .catch((res) => {
+                    const list = Object.values(res.response.data.errors);
+                    list.forEach((v) => {
+                        this.$toast.error(v[0]);
+                    });
+                });
+        },
+        xoaLichLamViec() {
+            baseRequestAdmin.post('admin/lich-lam-viec/delete', { id: this.delete_lich_lam_viec.id })
+                .then((res) => {
+                    if (res.data.status) {
+                        this.$toast.success(res.data.message);
+                        this.LoadDataLichLamViec();
+                        this.delete_lich_lam_viec = {};
+                        // Đóng modal
+                        document.getElementById('xoaLichModal').querySelector('.btn-close').click();
+                    } else {
+                        this.$toast.error(res.data.message);
+                    }
+                })
+                .catch((res) => {
+                    const list = Object.values(res.response.data.errors);
+                    list.forEach((v) => {
+                        this.$toast.error(v[0]);
+                    });
+                });
+        },
+        taoLichHangLoat() {
+            if (!this.create_nhieu_ngay.id_bac_si || !this.create_nhieu_ngay.ngay_bat_dau || 
+                !this.create_nhieu_ngay.ngay_ket_thuc || !this.create_nhieu_ngay.thoi_gian_bat_dau || 
+                !this.create_nhieu_ngay.thoi_gian_ket_thuc || this.create_nhieu_ngay.thu_trong_tuan.length === 0) {
+                this.$toast.error('Vui lòng nhập đầy đủ thông tin!');
+                return;
+            }
+
+            baseRequestAdmin.post('admin/lich-lam-viec/create-hang-loat', this.create_nhieu_ngay)
+                .then((res) => {
+                    if (res.data.status) {
+                        this.$toast.success(res.data.message);
+                        this.LoadDataLichLamViec();
+                        // Reset form
+                        this.create_nhieu_ngay = {
+                            id_bac_si: '',
+                            ngay_bat_dau: '',
+                            ngay_ket_thuc: '',
+                            thu_trong_tuan: [],
+                            thoi_gian_bat_dau: '',
+                            thoi_gian_ket_thuc: ''
+                        };
+                        // Đóng modal
+                        document.getElementById('taoNhieuNgayModal').querySelector('.btn-close').click();
+                    } else {
+                        this.$toast.error(res.data.message);
+                    }
+                })
+                .catch((res) => {
+                    const list = Object.values(res.response.data.errors);
+                    list.forEach((v) => {
+                        this.$toast.error(v[0]);
+                                         });
+                 });
+         },
+         // Helper methods
+         formatDate(dateString) {
+             if (!dateString) return '-';
+             const date = new Date(dateString);
+             return date.toLocaleDateString('vi-VN');
+         },
+         getThuTrongTuan(dateString) {
+             if (!dateString) return '';
+             const date = new Date(dateString);
+             const days = ['Chủ nhật', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'];
+             return days[date.getDay()];
+         },
+         getCaLamViec(thoiGianBatDau) {
+             if (!thoiGianBatDau) return 'Không xác định';
+             const gio = parseInt(thoiGianBatDau.split(':')[0]);
+             if (gio >= 6 && gio < 12) return 'Ca sáng';
+             if (gio >= 12 && gio < 18) return 'Ca chiều';
+             if (gio >= 18) return 'Ca tối';
+             return 'Ca đêm';
+         },
+         getCaLamViecClass(thoiGianBatDau) {
+             if (!thoiGianBatDau) return 'bg-secondary';
+             const gio = parseInt(thoiGianBatDau.split(':')[0]);
+             if (gio >= 6 && gio < 12) return 'bg-success';
+             if (gio >= 12 && gio < 18) return 'bg-info';
+             if (gio >= 18) return 'bg-warning';
+             return 'bg-secondary';
+         },
+         filterByBacSi() {
+             this.page = 1; // Reset về trang đầu khi filter
+         }
+     },
 
 
 }
