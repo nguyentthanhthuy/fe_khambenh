@@ -11,8 +11,7 @@ export default function (to, from, next) {
     })
     .then((res) => {
       if (res.data.status) {
-        localStorage.setItem("ho_ten_admin", res.data.data.ho_ten);
-        localStorage.setItem("admin_chuc_vu", res.data.data.ten_chuc_vu);
+        localStorage.setItem("ho_ten_admin", res.data.ho_ten);
         next();
       } else {
         next("/admin/login");

@@ -148,7 +148,7 @@
                         </div>
                         <div class="col-md-12 mb-3">
                             <label class="form-label">Lý Do Khám</label>
-                            <textarea class="form-control" rows="3" v-model="create_lich_hen.ly_do"></textarea>
+                            <textarea class="form-control" rows="3" v-model="create_lich_hen.ly_do_kham"></textarea>
                         </div>
                     </div>
                 </div>
@@ -336,7 +336,7 @@ export default {
                 id_bac_si: "",
                 ngay_hen: "",
                 gio_hen: "",
-                ly_do: "",
+                ly_do_kham: "",
             },
             del_lich_hen: {},
             xac_nhan_lich_hen: {

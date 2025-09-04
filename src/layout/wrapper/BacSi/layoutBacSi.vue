@@ -21,9 +21,9 @@ import "../../../assets/plugins/perfect-scrollbar/js/perfect-scrollbar.js";
 import "../../../assets/js/index.js";
 import "../../../assets/js/app.js";
 import "../../../assets/js/pace.min.js";
-import TopRocker from "../../components/bacSi/TopRocker.vue";
-import MenuRocker from "../../components/bacSi/MenuRocker.vue";
-import BotRocker from "../../components/bacSi/BotRocker.vue";
+import TopRocker from "../../components/BacSi/TopRocker.vue";
+import MenuRocker from "../../components/BacSi/MenuRocker.vue";
+import BotRocker from "../../components/BacSi/BotRocker.vue";
 export default {
 name        : "app",
 components  : {

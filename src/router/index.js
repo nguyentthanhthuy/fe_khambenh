@@ -1,5 +1,7 @@
 import { createRouter, createWebHistory } from "vue-router"; // cài vue-router: npm install vue-router@next --save
-
+import checkAdmin from "./checkAdmin";
+import checkBacSi from "./checkBacSi";
+import checkBenhNhan from "./checkBenhNhan";
 const routes = [
   //Client
   {
@@ -108,6 +110,7 @@ const routes = [
     meta: {
       layout: "admin",
     },
+    beforeEnter: checkAdmin,
   },
   {
     path: "/admin/profile",
@@ -115,6 +118,7 @@ const routes = [
     meta: {
       layout: "admin",
     },
+    beforeEnter: checkAdmin,
   },
   {
     path: "/admin/bac-si",
@@ -122,6 +126,7 @@ const routes = [
     meta: {
       layout: "admin",
     },
+    beforeEnter: checkAdmin,
   },
   {
     path: "/admin/benh-nhan",
@@ -129,6 +134,7 @@ const routes = [
     meta: {
       layout: "admin",
     },
+    beforeEnter: checkAdmin,
   },
   {
     path: "/admin/ho-so-benh-an",
@@ -136,6 +142,7 @@ const routes = [
     meta: {
       layout: "admin",
     },
+    beforeEnter: checkAdmin,
   },
   {
     path: "/admin/chuyen-khoa",
@@ -143,6 +150,7 @@ const routes = [
     meta: {
       layout: "admin",
     },
+    beforeEnter: checkAdmin,
   },
   {
     path: "/admin/phong-kham",
@@ -150,6 +158,7 @@ const routes = [
     meta: {
       layout: "admin",
     },
+    beforeEnter: checkAdmin,
   },
   {
     path: "/admin/nhan-vien",
@@ -157,6 +166,7 @@ const routes = [
     meta: {
       layout: "admin",
     },
+    beforeEnter: checkAdmin,
   },
   {
     path: "/admin/phan-quyen",
@@ -164,6 +174,7 @@ const routes = [
     meta: {
       layout: "admin",
     },
+    beforeEnter: checkAdmin,
   },
   {
     path: "/admin/thong-ke/lich-hen-chuyen-khoa",
@@ -171,6 +182,7 @@ const routes = [
     meta: {
       layout: "admin",
     },
+    beforeEnter: checkAdmin,
   },
   {
     path: "/admin/thong-ke/lich-hen-bac-si",
@@ -178,6 +190,7 @@ const routes = [
     meta: {
       layout: "admin",
     },
+    beforeEnter: checkAdmin,
   },
   {
     path: "/admin/thong-ke/benh-nhan-chuyen-khoa",
@@ -185,6 +198,7 @@ const routes = [
     meta: {
       layout: "admin",
     },
+    beforeEnter: checkAdmin,
   },
   {
     path: "/admin/slide",
@@ -192,6 +206,7 @@ const routes = [
     meta: {
       layout: "admin",
     },
+    beforeEnter: checkAdmin,
   },
   {
     path: "/admin/bac-si/lich-lam-viec",
@@ -199,6 +214,7 @@ const routes = [
     meta: {
       layout: "admin",
     },
+    beforeEnter: checkAdmin,
   },
   {
     path: "/admin/nhan-vien",
@@ -206,6 +222,7 @@ const routes = [
     meta: {
       layout: "admin",
     },
+    beforeEnter: checkAdmin,
   },
   {
     path: "/admin/phan-quyen",
@@ -213,6 +230,7 @@ const routes = [
     meta: {
       layout: "admin",
     },
+    beforeEnter: checkAdmin,
   },
   {
     path: "/admin/thong-ke",
@@ -220,6 +238,7 @@ const routes = [
     meta: {
       layout: "admin",
     },
+    beforeEnter: checkAdmin,
   },
   {
     path: "/admin/slide",
@@ -234,6 +253,7 @@ const routes = [
     meta: {
       layout: "admin",
     },
+    beforeEnter: checkAdmin,
   },
   {
     path: "/admin/lich-hen",
@@ -241,6 +261,7 @@ const routes = [
     meta: {
       layout: "admin",
     },
+    beforeEnter: checkAdmin,
   },
 
 
@@ -256,26 +277,31 @@ const routes = [
     path: "/bac-si/profile",
     component: () => import("../components/BacSi/Profile/index.vue"),
     meta: { layout: "bac-si" },
+    beforeEnter: checkBacSi,
   },
   {
     path: "/bac-si/home",
     component: () => import("../components/BacSi/Dashboard/index.vue"),
     meta: { layout: "bac-si" },
+    beforeEnter: checkBacSi,
   },
   {
     path: "/bac-si/lich-hen",
     component: () => import("../components/BacSi/LichHen/index.vue"),
     meta: { layout: "bac-si" },
+    beforeEnter: checkBacSi,
   },
   {
     path: "/bac-si/lich-ca-nhan",
     component: () => import("../components/BacSi/LichCaNhan/index.vue"),
     meta: { layout: "bac-si" },
+    beforeEnter: checkBacSi,
   },
   {
     path: "/bac-si/quan-ly-benh-nhan",
     component: () => import("../components/BacSi/QuanLyBenhNhan/index.vue"),
     meta: { layout: "bac-si" },
+    beforeEnter: checkBacSi,
   },
 ];
 
