@@ -72,7 +72,7 @@ export default {
                         this.$toast.success(res.data.message)
                         this.user = {};
                         localStorage.setItem('token_bac_si', res.data.token);
-                        this.$router.push('/bac-si/home');
+                        this.$router.push('/bac-si/quan-ly-benh-nhan');
                     } else {
                         this.$toast.error(res.data.message);
                     }

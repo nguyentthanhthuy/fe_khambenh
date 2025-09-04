@@ -53,9 +53,9 @@
 
 <script>
 import baseRequestAdmin from '../../../core/baseRequestAdmin';
-
+import { createToaster } from "@meforma/vue-toaster";
+const toaster = createToaster({ position: "top-right" });
 export default {
-    name: 'AdminLogin',
     data() {
         return {
             user: {
@@ -70,18 +70,18 @@ export default {
             baseRequestAdmin.post('admin/login', this.user)
                 .then((res) => {
                     if (res.data.status) {
-                        this.$toast.success(res.data.message)
+                        toaster.success(res.data.message)
                         this.user = {};
                         localStorage.setItem('token_admin',res.data.token);
-                        this.$router.push('/admin/bac-si');
+                        this.$router.push('/admin/dashboard');
                     } else {
-                        this.$toast.error(res.data.message);
+                        toaster.error(res.data.message);
                     }
                 })
                 .catch((err) => {
                     const listErr = err.response.data.errors;
                     Object.values(listErr).forEach((error) => {
-                        this.$toast.error(error[0]);
+                            toaster.error(error[0]);
                     });
                 });
         }
