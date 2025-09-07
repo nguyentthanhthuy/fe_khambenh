@@ -73,29 +73,47 @@
                         </ul>
                     </li>
                 </ul>
-                <!-- <div class="user-box dropdown">
+
+                <!-- User Dropdown khi đã đăng nhập -->
+                <div v-if="isLoggedIn" class="user-box dropdown">
                     <a class="d-flex align-items-center nav-link dropdown-toggle dropdown-toggle-nocaret" href="#"
                         role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                        <img src="https://dzfullstack.com/assets/images/logo-img.png" class="user-img" alt="user avatar">
+                        <img :src="userProfile.hinh_anh || '../../../assets/images/avatars/avatar-1.png'"
+                            class="user-img rounded-circle border border-2 border-primary" alt="user avatar"
+                            style="width: 40px; height: 40px; object-fit: cover;">
                         <div class="user-info ps-3">
-                            <p class="user-name mb-0">Nguyễn Văn A</p>
+                            <p class="user-name mb-0 fw-semibold text-dark">{{ userProfile.ho_ten || 'Người dùng' }}</p>
+                            <small class="text-muted">{{ userProfile.email || '' }}</small>
                         </div>
                     </a>
-                    <ul class="dropdown-menu dropdown-menu-end">
-                        <router-link to="/profile">
-                            <li><a class="dropdown-item" href="javascript:;"><i
-                                        class="bx bx-user"></i><span>Profile</span></a>
-                            </li>
-                        </router-link>
-                        <li><a class="dropdown-item" href="javascript:;"><i
-                                    class='bx bx-home-circle'></i><span>Đăng xuất</span></a>
+                    <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0">
+                        <li>
+                            <router-link to="/profile" class="dropdown-item">
+                                <i class="fas fa-user-circle me-2 text-primary"></i>
+                                <span>Thông tin cá nhân</span>
+                            </router-link>
                         </li>
                         <li>
-                            <div class="dropdown-divider mb-0"></div>
+                            <router-link to="/lich-hen-cua-toi" class="dropdown-item">
+                                <i class="fas fa-calendar-alt me-2 text-success"></i>
+                                <span>Lịch hẹn của tôi</span>
+                            </router-link>
+                        </li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li>
+                            <a class="dropdown-item text-danger" href="javascript:;" @click="logout()">
+                                <i class="fas u    name: 'TopClient',
+t-alt me-2"></i>
+                                <span>Đăng xuất</span>
+                            </a>
                         </li>
                     </ul>
-                </div> -->
-                <div class="d-flex gap-2">
+                </div>
+
+                <!-- Buttons khi chưa đăng nhập -->
+                <div v-else class="d-flex gap-2">
                     <router-link to="/dang-ky">
                         <button class="btn btn-outline-primary rounded-pill px-4">
                             <i class="fas fa-user-plus me-2"></i>Đăng ký
@@ -113,9 +131,79 @@
 </template>
 
 <script>
+import baseRequestBenhNhan from '../../../core/baseRequestBenhNhan';
+
 export default {
-    name: 'TopClient',
+    data() {
+        return {
+            isLoggedIn: false,
+            userProfile: {
+                ho_ten: '',
+                email: '',
+                hinh_anh: ''
+            }
+        }
+    },
+    mounted() {
+        this.checkLoginStatus();
+    },
+    methods: {
+        checkLoginStatus() {
+            const token = localStorage.getItem('token_benh_nhan');
+            if (token) {
+                this.isLoggedIn = true;
+                this.loadUserProfile();
+            } else {
+                this.isLoggedIn = false;
+            }
+        },
+        loadUserProfile() {
+            baseRequestBenhNhan.get('benh-nhan/profile/data', {
+                headers: {
+                    Authorization: "Bearer " + localStorage.getItem("token_benh_nhan"),
+                },
+            })
+                .then(res => {
+                    if (res.data.status) {
+                        this.userProfile = res.data.data;
+                    }
+                })
+                .catch((err) => {
+                    const listErr = err.response.data.errors;
+                    Object.values(listErr).forEach((error) => {
+                        this.$toast.error(error[0]);
+                    });
+                });
+        },
+        logout() {
+            baseRequestBenhNhan.post('benh-nhan/logout', {
+                headers: {
+                    Authorization: "Bearer " + localStorage.getItem("token_benh_nhan"),
+                },
+            })
+                .then(res => {
+                    if (res.data.status) {
+                        this.isLoggedIn = false;
+                        localStorage.removeItem('token_benh_nhan');
+                        localStorage.removeItem('ho_ten_benh_nhan');
+                        this.$toast.success(res.data.message);
+                        this.$router.push('/');
+                    }
+                })
+                .catch((err) => {
+                    const listErr = err.response.data.errors;
+                    Object.values(listErr).forEach((error) => {
+                        this.$toast.error(error[0]);
+                    });
+                });
+        }
+    },
+    watch: {
+        '$route'() {
+            this.checkLoginStatus();
+        }
     }
+}
 </script>
 
 <style scoped>
