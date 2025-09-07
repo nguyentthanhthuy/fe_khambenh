@@ -16,13 +16,14 @@
                                         <form class="row g-3" >
                                             <div class="col-12">
                                                 <label class="form-label">Email</label>
-                                                <input type="email" class="form-control"  required />
+                                                <input type="email" class="form-control" v-model="user.email" required />
                                             </div>
                                             <div class="col-12">
                                                 <label class="form-label">Mật khẩu</label>
                                                 <div class="input-group">
                                                     <input :type="showPassword ? 'text' : 'password'" 
                                                           class="form-control border-end-0" 
+                                                          v-model="user.password"
                                                           required />
                                                     <span class="input-group-text bg-transparent" 
                                                           @click="showPassword = !showPassword">
@@ -32,7 +33,9 @@
                                             </div>
                                             <div class="col-12">
                                                 <div class="d-grid">
-                                                    <button type="submit" class="btn btn-primary">Đăng nhập</button>
+                                                    <button type="button" class="btn btn-primary" v-on:click="DangNhap()"><i
+                                                        class="fa-solid fa-lock-open"></i>Đăng
+                                                    Nhập</button>
                                                 </div>
                                             </div>
                                         </form>
@@ -48,22 +51,38 @@
 </template>
 
 <script>
-
-
+import baseRequestBenhNhan from '../../../core/baseRequestBenhNhan';
 export default {
     name: 'AdminLogin',
     data() {
         return {
-            loginForm: {
+            user: {
                 email: '',
                 password: ''
             },
-            showPassword: false,
-            isLoading: false,
-            error: null
+            showPassword: false,    
         }
     },
     methods: {
+        DangNhap() {
+            baseRequestBenhNhan.post('benh-nhan/login', this.user)
+                .then((res) => {
+                    if (res.data.status) {
+                        this.$toast.success(res.data.message)
+                        this.user = {};
+                        localStorage.setItem('token_benh_nhan', res.data.token);
+                        this.$router.push('/');
+                    } else {
+                        this.$toast.error(res.data.message);
+                    }
+                })
+                .catch((err) => {
+                    const listErr = err.response.data.errors;
+                    Object.values(listErr).forEach((error) => {
+                        this.$toast.error(error[0]);
+                    });
+                })
+        }
        
     }
 }

@@ -378,9 +378,10 @@
                 <div class="user-box dropdown">
                     <a class="d-flex align-items-center nav-link dropdown-toggle dropdown-toggle-nocaret" href="#"
                         role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                        <img src="https://dzfullstack.com/assets/images/logo-img.png" class="user-img" alt="user avatar">
+                        <img :src="userProfile.hinh_anh || '../../../assets/images/avatars/avatar-1.png'" class="user-img" alt="user avatar">
                         <div class="user-info ps-3">
-                            <p class="user-name mb-0">Nguyễn Văn A</p>
+                            <p class="user-name mb-0">{{ userProfile.ho_ten || 'Bác sĩ' }}</p>
+                            <small class="text-muted">{{ userProfile.email || '' }}</small>
                         </div>
                     </a>
                     <ul class="dropdown-menu dropdown-menu-end">
@@ -390,8 +391,8 @@
                             </li>
                         </router-link>
                         
-                        <li><a class="dropdown-item" href="javascript:;"><i
-                                    class='bx bx-home-circle'></i><span>Đăng xuất</span></a>
+                        <li><a class="dropdown-item" href="javascript:;" @click="logout()"><i
+                                    class='bx bx-log-out'></i><span>Đăng xuất</span></a>
                         </li>
                         <li>
                             <div class="dropdown-divider mb-0"></div>
@@ -404,7 +405,68 @@
     </header>
 </template>
 <script>
+import baseRequestBacsi from '../../../core/baseRequestBacsi';
+
 export default {
+    name: 'TopRocker',
+    data() {
+        return {
+            userProfile: {
+                ho_ten: '',
+                email: '',
+                hinh_anh: ''
+            }
+        }
+    },
+    mounted() {
+        this.loadUserProfile();
+    },
+    methods: {
+        loadUserProfile() {
+            baseRequestBacsi.get('bac-si/profile/data', {
+                headers: {
+                    Authorization: "Bearer " + localStorage.getItem("token_bac_si"),
+                },
+            })
+                .then(res => {
+                    if (res.data.status) {
+                        this.userProfile = res.data.data;
+                    }
+                })
+                .catch((err) => {
+                    const listErr = err.response.data.errors;
+                    Object.values(listErr).forEach((error) => {
+                        this.$toast.error(error[0]);
+                    });
+                });
+        },
+        logout() {
+            baseRequestBacsi.post('bac-si/logout', {}, {
+                headers: {
+                    Authorization: "Bearer " + localStorage.getItem("token_bac_si"),
+                },
+            })
+                .then(res => {
+                    if (res.data.status) {
+                        localStorage.removeItem('token_bac_si');
+                        localStorage.removeItem('ho_ten_bac_si');
+                        this.$toast.success(res.data.message);
+                        this.$router.push('/bac-si/login');
+                    }
+                })
+                .catch((err) => {
+                    const listErr = err.response.data.errors;
+                    Object.values(listErr).forEach((error) => {
+                        this.$toast.error(error[0]);
+                    });
+                });
+        }
+    },
+    watch: {
+        '$route'() {
+            this.loadUserProfile();
+        }
+    }
 }
 </script>
 <style></style>
