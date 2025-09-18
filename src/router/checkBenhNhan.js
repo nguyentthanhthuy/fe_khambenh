@@ -14,7 +14,7 @@ export default function (to, from, next) {
         localStorage.setItem("ho_ten_benh_nhan", res.data.ho_ten);
         next();
       } else {
-        next("/benh-nhan/login");
+        next("/login");
         toaster.error(res.data.message);
       }
     });

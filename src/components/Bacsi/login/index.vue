@@ -37,6 +37,11 @@
                                             </div>
                                         </div>
                                         <div class="col-12">
+                                            <router-link to="/bac-si/quen-mat-khau">
+                                                <a class="btn btn-link">Quên mật khẩu?</a>
+                                            </router-link>
+                                        </div>
+                                        <div class="col-12">
                                             <div class="d-grid">
                                                 <button type="button" class="btn btn-primary" v-on:click="DangNhap()"><i
                                                         class="fa-solid fa-lock-open"></i>Đăng

@@ -265,15 +265,6 @@
                                     <h4 class="fw-bold mb-4">
                                         <i class="fa-solid fa-calendar-plus me-3 text-primary"></i>Đặt lịch khám
                                     </h4>
-                                    <form>
-                                        <div class="mb-3">
-                                            <input type="text" class="form-control bg-light border-0"
-                                                placeholder="Họ và tên" required>
-                                        </div>
-                                        <div class="mb-3">
-                                            <input type="tel" class="form-control bg-light border-0"
-                                                placeholder="Số điện thoại" required>
-                                        </div>
                                         <div class="mb-3">
                                             <select class="form-select bg-light border-0">
                                                 <option>Chọn chuyên khoa</option>
@@ -283,6 +274,15 @@
                                                 <option>Thần kinh</option>
                                                 <option>Phụ khoa</option>
                                                 <option>Chỉnh hình</option>
+                                            </select>
+                                        </div>
+                                        <div class="mb-3">
+                                            <select class="form-select bg-light border-0">
+                                                <option>Chọn bác sĩ</option>
+                                                <option>BS. Nguyễn Văn A</option>
+                                                <option>BS. Trần Thị B</option>
+                                                <option>BS. Lê Minh C</option>
+                                                <option>BS. Phạm Văn D</option>
                                             </select>
                                         </div>
                                         <div class="row mb-3">
@@ -295,12 +295,11 @@
                                         </div>
                                         <div class="mb-3">
                                             <textarea class="form-control bg-light border-0" rows="2"
-                                                placeholder="Ghi chú"></textarea>
+                                                placeholder="Lý do khám"></textarea>
                                         </div>
                                         <button class="btn btn-primary w-100 fw-bold py-3">
                                             <i class="fa-solid fa-calendar-check me-2"></i>ĐẶT LỊCH NGAY
                                         </button>
-                                    </form>
                                 </div>
                             </div>
                             <div class="col-md-4 mb-4">

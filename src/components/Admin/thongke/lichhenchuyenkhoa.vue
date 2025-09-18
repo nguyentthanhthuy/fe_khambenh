@@ -15,13 +15,13 @@
             <p class="mt-2">Từ Ngày:</p>
           </div>
           <div class="col-lg-3">
-            <input v-on:change="loadData()" v-model="thong_ke.begin" type="date" class="form-control">
+            <input v-model="thong_ke.begin" type="date" class="form-control">
           </div>
           <div class="col-lg-1 text-end">
             <p class="mt-2">Đến Ngày:</p>
           </div>
           <div class="col-lg-3">
-            <input v-on:change="loadData()" v-model="thong_ke.end" type="date" class="form-control">
+            <input v-model="thong_ke.end" type="date" class="form-control">
           </div>
           <div class="col-lg-2">
             <button @click="loadData()" class="btn btn-primary">Thống Kê</button>
@@ -44,10 +44,23 @@
                 </tr>
               </thead>
               <tbody>
-                <tr v-for="(item, index) in staticData" :key="index">
+                <tr v-if="lichHenData.length === 0">
+                  <td colspan="3" class="text-center align-middle py-5 text-muted">
+                    <i class="bx bx-info-circle fs-1 mb-3 d-block"></i>
+                    <p class="mb-0">Chưa có dữ liệu thống kê</p>
+                    <small>Vui lòng chọn khoảng thời gian và nhấn "Thống Kê"</small>
+                  </td>
+                </tr>
+                <tr v-else v-for="(value, index) in lichHenData" :key="index">
                   <td class="text-center align-middle">{{ index + 1 }}</td>
-                  <td class="align-middle">{{ item.label }}</td>
-                  <td class="text-center align-middle">{{ item.count }}</td>
+                  <td class="align-middle">
+                    <span>{{ value.ten_chuyen_khoa }}</span>
+                  </td>
+                  <td class="text-center align-middle">
+                    <span class="btn btn-primary w-100 text-center align-middle">
+                      {{ value.tong_lich_hen }}
+                    </span>
+                  </td>
                 </tr>
               </tbody>
             </table>
@@ -58,7 +71,7 @@
     <div class="col-lg-8">
       <div class="card">
         <div class="card-body">
-          <Bar v-if="loaded" :data="chartData" :options="chartOptions"/>
+          <Bar v-if="loaded" :data="chartData" :options="chartOptions" />
         </div>
       </div>
     </div>
@@ -71,6 +84,7 @@ const toaster = createToaster({
 });
 import { Bar } from 'vue-chartjs'
 import { Chart as ChartJS, Title, Tooltip, Legend, BarElement, CategoryScale, LinearScale } from 'chart.js'
+import baseRequestAdmin from '../../../core/baseRequestAdmin';
 
 ChartJS.register(Title, Tooltip, Legend, BarElement, CategoryScale, LinearScale)
 
@@ -80,22 +94,17 @@ export default {
     return {
       loaded: false,
       thong_ke: { begin: '', end: '' },
-      staticData: [
-        { label: 'Nội Tổng Quát', count: 25 },
-        { label: 'Ngoại Khoa', count: 18 },
-        { label: 'Tim Mạch', count: 30 },
-        { label: 'Da Liễu', count: 15 },
-        { label: 'Nhi Khoa', count: 22 },
-        { label: 'Sản Phụ Khoa', count: 28 },
-        { label: 'Mắt', count: 20 }
-      ],
+      lichHenData: [],
+      arrayTenChuyenKhoa: [],
+      arrayTongLichHen: [],
       chartData: {
         labels: [],
         datasets: [
           {
             label: 'Thống Kê Số Lượt Đặt Lịch Theo Chuyên Khoa',
             backgroundColor: [
-              "#C0392B", "#1ABC9C", "#F1C40F", "#E67E22", "#8E44AD", "#2980B9", "#27AE60"
+              "#C0392B", "#1ABC9C", "#F1C40F", "#E67E22", "#8E44AD", "#2980B9", "#27AE60",
+              "#E74C3C", "#16A085", "#F39C12", "#D35400", "#9B59B6", "#3498DB", "#2ECC71"
             ],
             data: []
           }
@@ -113,22 +122,38 @@ export default {
   },
   async mounted() {
     this.loaded = false;
-    var date = new Date();
-    var subday = new Date(date.setDate(date.getDate() - 0));
-    this.thong_ke.begin = subday.toISOString().slice(0, 10);
-    this.thong_ke.end = new Date().toISOString().slice(0, 10);
-    this.loadData();
+    this.thong_ke.begin = '';
+    this.thong_ke.end = '';
   },
   methods: {
     loadData() {
       this.loaded = false;
-      // Cập nhật dữ liệu cho biểu đồ từ dữ liệu tĩnh
-      this.chartData.labels = this.staticData.map(item => item.label);
-      this.chartData.datasets[0].data = this.staticData.map(item => item.count);
-      this.loaded = true;
+      baseRequestAdmin.post('admin/thong-ke/lich-hen-theo-chuyen-khoa', {
+        begin: this.thong_ke.begin,
+        end: this.thong_ke.end
+      }, {
+        headers: {
+          Authorization: "Bearer " + localStorage.getItem("token_admin"),
+        }
+      })
+        .then(res => {
+          this.lichHenData = res.data.data;
+          this.arrayTenChuyenKhoa = res.data.array_ten_chuyen_khoa;
+          this.arrayTongLichHen = res.data.array_tong_lich_hen;
+          this.chartData.labels = this.arrayTenChuyenKhoa;
+          this.chartData.datasets[0].data = this.arrayTongLichHen;
+          this.loaded = true;
+          this.$toast.success('Tải dữ liệu thống kê thành công');
+        })
+        .catch((err) => {
+          this.loaded = false;
+          const listErr = err.response.data.errors;
+          Object.values(listErr).forEach((error) => {
+            this.$toast.error(error[0]);
+          });
+        });
     }
   },
 }
 </script>
-<style>
-</style>
+<style></style>

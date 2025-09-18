@@ -95,7 +95,29 @@ const routes = [
       layout: "client",
     },
   },
-
+  {
+    path: "/kich-hoat/:ma_code",
+    component: () => import("../components/Client/KichHoat/index.vue"),
+    meta: {
+      layout: "blank",
+    },
+    props :true
+  },
+  {
+    path: "/doi-mat-khau/:id_benh_nhan",
+    component: () => import("../components/Client/LayLaiMatKhau/index.vue"),
+    meta: {
+      layout: "blank",
+    },
+    props :true
+  },
+  {
+    path: "/quen-mat-khau",
+    component: () => import("../components/Client/QuenMatKhau/index.vue"),
+    meta: {
+      layout: "blank",
+    },
+  },
   //Admin
   {
     path: "/admin/login",
@@ -193,8 +215,24 @@ const routes = [
     beforeEnter: checkAdmin,
   },
   {
-    path: "/admin/thong-ke/benh-nhan-chuyen-khoa",
-    component: () => import("../components/Admin/thongke/benhnhanchuyenkhoa.vue"),
+    path: "/admin/thong-ke/bac-si-theo-phong-kham",
+    component: () => import("../components/Admin/thongke/thongkebacsitheophongkham.vue"),
+    meta: {
+      layout: "admin",
+    },
+    beforeEnter: checkAdmin,
+  },
+  {
+    path: "/admin/thong-ke/lich-lam-viec-theo-phong-kham",
+    component: () => import("../components/Admin/thongke/thongkelichlamviectheophongkam.vue"),
+    meta: {
+      layout: "admin",
+    },
+    beforeEnter: checkAdmin,
+  },
+  {
+    path: "/admin/thong-ke/benh-nhan-theo-bac-si",
+    component: () => import("../components/Admin/thongke/thongkebenhnhantheobacsi.vue"),
     meta: {
       layout: "admin",
     },
@@ -210,7 +248,7 @@ const routes = [
   },
   {
     path: "/admin/bac-si/lich-lam-viec",
-    component: () => import("../components/Admin/bacsi/lichlamviec.vue"),
+    component: () => import("../components/Admin/BacSi/lichlamviec.vue"),
     meta: {
       layout: "admin",
     },
@@ -248,14 +286,6 @@ const routes = [
     },
   },
   {
-    path: "/admin/bac-si/lich-lam-viec",
-    component: () => import("../components/Admin/bacsi/lichlamviec.vue"),
-    meta: {
-      layout: "admin",
-    },
-    beforeEnter: checkAdmin,
-  },
-  {
     path: "/admin/lich-hen",
     component: () => import("../components/Admin/lichhen/index.vue"),
     meta: {
@@ -272,6 +302,19 @@ const routes = [
     meta: {
       layout: "blank",
     },
+  },
+  {
+    path: "/bac-si/dang-ky",
+    component: () => import("../components/Bacsi/DangKy/index.vue"),
+    meta: { layout: "blank" },
+  },
+  {
+    path: "/bac-si/kich-hoat/:ma_code",
+    component: () => import("../components/Bacsi/KichHoat/index.vue"),
+    meta: {
+      layout: "blank",
+    },
+    props :true
   },
   {
     path: "/bac-si/profile",
@@ -302,6 +345,17 @@ const routes = [
     component: () => import("../components/BacSi/QuanLyBenhNhan/index.vue"),
     meta: { layout: "bac-si" },
     beforeEnter: checkBacSi,
+  },
+  {
+    path: "/bac-si/quen-mat-khau",
+    component: () => import("../components/BacSi/QuenMatKhau/index.vue"),
+    meta: { layout: "blank" },
+  },
+  {
+    path: "/bac-si/doi-mat-khau/:id_bac_si",
+    component: () => import("../components/BacSi/LayLaiMatKhau/index.vue"),
+    meta: { layout: "blank" },
+    props: true
   },
 ];
 
