@@ -252,7 +252,6 @@ export default {
         }
     },
     methods: {
-
         layDataChucNang() {
             baseRequestAdmin.get('admin/chuc-nang/data')
                 .then(response => {

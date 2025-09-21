@@ -118,6 +118,13 @@ const routes = [
       layout: "blank",
     },
   },
+  {
+    path: "/lich-hen-cua-toi",
+    component: () => import("../components/Client/LichHen/index.vue"),
+    meta: {
+      layout: "client",
+    },
+  },
   //Admin
   {
     path: "/admin/login",
@@ -336,7 +343,7 @@ const routes = [
   },
   {
     path: "/bac-si/lich-ca-nhan",
-    component: () => import("../components/BacSi/LichCaNhan/index.vue"),
+    component: () => import("../components/Bacsi/LichCaNhan/index.vue"),
     meta: { layout: "bac-si" },
     beforeEnter: checkBacSi,
   },

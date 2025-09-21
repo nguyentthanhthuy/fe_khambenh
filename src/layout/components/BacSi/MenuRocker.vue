@@ -15,25 +15,25 @@
                 <li class="nav-item">
                     <router-link to="/bac-si/home">
                         <a class="nav-link" href="/bac-si/home">
-                            <div class="parent-icon"><i class="bx bx-home-circle"></i>
+                            <div class="parent-icon"><i class="bx bx-home"></i>
                             </div>
                             <div class="menu-title">Dashboard</div>
                         </a>
                     </router-link>
                 </li>
-                 <li class="nav-item">
+                <li class="nav-item">
                     <router-link to="/bac-si/lich-hen">
                         <a class="nav-link" href="/bac-si/lich-hen">
-                            <div class="parent-icon"><i class="bx bx-home-circle"></i>
+                            <div class="parent-icon"><i class="bx bx-calendar"></i>
                             </div>
                             <div class="menu-title">Lịch Hẹn</div>
                         </a>
                     </router-link>
                 </li>
-                 <li class="nav-item">
+                <li class="nav-item">
                     <router-link to="/bac-si/lich-ca-nhan">
                         <a class="nav-link" href="/bac-si/lich-ca-nhan">
-                            <div class="parent-icon"><i class="bx bx-home-circle"></i>
+                            <div class="parent-icon"><i class="bx bx-calendar-event"></i>
                             </div>
                             <div class="menu-title">Lịch Cá Nhân</div>
                         </a>
@@ -42,7 +42,7 @@
                 <li class="nav-item">
                     <router-link to="/bac-si/quan-ly-benh-nhan">
                         <a class="nav-link" href="/bac-si/quan-ly-benh-nhan">
-                            <div class="parent-icon"><i class="bx bx-home-circle"></i>
+                            <div class="parent-icon"><i class="bx bx-user"></i>
                             </div>
                             <div class="menu-title">Quản Lý Bệnh Nhân</div>
                         </a>

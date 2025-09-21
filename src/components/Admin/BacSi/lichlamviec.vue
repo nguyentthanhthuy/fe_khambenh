@@ -177,17 +177,6 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="mb-3">
-                            <label class="form-label">Tình trạng</label>
-                            <select class="form-select" v-model="create_lich_lam_viec.tinh_trang">
-                                <option value="1">Đang mở</option>
-                                <option value="0">Đã khóa</option>
-                            </select>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label">Ghi chú</label>
-                            <textarea class="form-control" rows="3" v-model="create_lich_lam_viec.ghi_chu"></textarea>
-                        </div>
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
@@ -242,17 +231,6 @@
                                     <input type="time" class="form-control" required v-model="create_lich_lam_viec.thoi_gian_ket_thuc">
                                 </div>
                             </div>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label">Tình trạng</label>
-                            <select class="form-select" v-model="create_lich_lam_viec.tinh_trang">
-                                <option value="1">Đang mở</option>
-                                <option value="0">Đã khóa</option>
-                            </select>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label">Ghi chú</label>
-                            <textarea class="form-control" rows="3" v-model="create_lich_lam_viec.ghi_chu"></textarea>
                         </div>
                     </div>
                     <div class="modal-footer">
