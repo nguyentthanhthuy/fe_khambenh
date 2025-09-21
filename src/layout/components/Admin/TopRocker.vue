@@ -378,20 +378,20 @@
                 <div class="user-box dropdown">
                     <a class="d-flex align-items-center nav-link dropdown-toggle dropdown-toggle-nocaret" href="#"
                         role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                        <img src="../../../assets/images/avatars/avatar-2.png" class="user-img" alt="user avatar">
+                        <img :src="userProfile.hinh_anh || '../../../assets/images/avatars/avatar-1.png'" class="user-img" alt="user avatar">
                         <div class="user-info ps-3">
-                            <p class="user-name mb-0">Nguyễn Văn A</p>
-                            <p class="designattion mb-0">Admin</p>
+                            <p class="user-name mb-0">{{ userProfile.ho_ten || 'Admin' }}</p>
+                            <p class="designattion mb-0">{{ userProfile.ten_chuc_vu }}</p>
                         </div>
                     </a>
                     <ul class="dropdown-menu dropdown-menu-end">
                         <router-link to="/admin/profile">
                             <li><a class="dropdown-item" href="javascript:;"><i
-                                        class="bx bx-user"></i><span>Profile</span></a>
+                                        class="bx bx-user"></i><span>Thông tin cá nhân</span></a>
                             </li>
                         </router-link>
-                        <li><a class="dropdown-item" href="javascript:;"><i
-                                    class='bx bx-home-circle'></i><span>Đăng xuất</span></a>
+                        <li><a class="dropdown-item" href="javascript:;" @click="logout()"><i
+                                    class='bx bx-log-out'></i><span>Đăng xuất</span></a>
                         </li>
                         <li>
                             <div class="dropdown-divider mb-0"></div>
@@ -404,13 +404,65 @@
     </header>
 </template>
 <script>
-
+import baseRequestAdmin from '../../../core/baseRequestAdmin';
 export default {
     data() {
         return {
-            
+            userProfile: {
+            }
         }
     },
+    mounted() {
+        this.loadUserProfile();
+    },
+    methods: {
+        loadUserProfile() {
+            baseRequestAdmin.get('admin/profile/data', {
+                headers: {
+                    Authorization: "Bearer " + localStorage.getItem("token_admin"),
+                },
+            })
+                .then(res => {
+                    if (res.data.status) {
+                        this.userProfile = res.data.data;
+                    }
+                })
+                .catch((err) => {
+                    const listErr = err.response.data.errors;
+                    Object.values(listErr).forEach((error) => {
+                        this.$toast.error(error[0]);
+                    });
+                });
+        },
+        logout() {
+            baseRequestAdmin.post('admin/logout', {}, {
+                headers: {
+                    Authorization: "Bearer " + localStorage.getItem("token_admin"),
+                },
+            })
+                .then(res => {
+                    if (res.data.status) {
+                        localStorage.removeItem('token_admin');
+                        localStorage.removeItem('ho_ten_admin');
+                        
+                        this.$toast.success(res.data.message);
+                        this.$router.push('/admin/login');
+                    }
+                })
+                .catch((err) => {
+                    const listErr = err.response.data.errors;
+                    Object.values(listErr).forEach((error) => {
+                        this.$toast.error(error[0]);
+                    });
+                });
+        }
+    },
+   
+    watch: {
+        '$route'() {
+            this.loadUserProfile();
+        }
+    }
 }
 </script>
 <style></style>

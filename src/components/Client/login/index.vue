@@ -32,6 +32,9 @@
                                                 </div>
                                             </div>
                                             <div class="col-12">
+                                                <router-link to="/quen-mat-khau">Quên mật khẩu?</router-link>
+                                            </div>
+                                            <div class="col-12">
                                                 <div class="d-grid">
                                                     <button type="button" class="btn btn-primary" v-on:click="DangNhap()"><i
                                                         class="fa-solid fa-lock-open"></i>Đăng
@@ -71,6 +74,7 @@ export default {
                         this.$toast.success(res.data.message)
                         this.user = {};
                         localStorage.setItem('token_benh_nhan', res.data.token);
+                        localStorage.setItem('ho_ten_benh_nhan', res.data.ho_ten);
                         this.$router.push('/');
                     } else {
                         this.$toast.error(res.data.message);

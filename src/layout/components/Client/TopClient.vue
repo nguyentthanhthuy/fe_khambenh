@@ -36,12 +36,12 @@
                             </li>
                         </ul>
                     </li>
-                    <li class="nav-item">
+                    <!-- <li class="nav-item">
                         <router-link class="nav-link d-flex align-items-center gap-2" to="/dat-kham">
                             <i class="fas fa-calendar-plus fs-5 text-danger"></i>
                             <span class="fw-semibold">Đặt lịch khám</span>
                         </router-link>
-                    </li>
+                    </li> -->
                     <li class="nav-item">
                         <router-link class="nav-link d-flex align-items-center gap-2" to="/tin-tuc">
                             <i class="fas fa-newspaper fs-5 text-info"></i>
@@ -104,9 +104,14 @@
                         </li>
                         <li>
                             <a class="dropdown-item text-danger" href="javascript:;" @click="logout()">
-                                <i class="fas u    name: 'TopClient',
-t-alt me-2"></i>
+                                <i class="fas fa-sign-out-alt me-2 text-danger"></i>
                                 <span>Đăng xuất</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item text-danger" href="javascript:;" @click="logoutAll()">
+                                <i class="fas fa-door-open me-2 text-danger"></i>
+                                <span>Đăng xuất tất cả</span>
                             </a>
                         </li>
                     </ul>
@@ -177,6 +182,28 @@ export default {
         },
         logout() {
             baseRequestBenhNhan.post('benh-nhan/logout', {
+                headers: {
+                    Authorization: "Bearer " + localStorage.getItem("token_benh_nhan"),
+                },
+            })
+                .then(res => {
+                    if (res.data.status) {
+                        this.isLoggedIn = false;
+                        localStorage.removeItem('token_benh_nhan');
+                        localStorage.removeItem('ho_ten_benh_nhan');
+                        this.$toast.success(res.data.message);
+                        this.$router.push('/');
+                    }
+                })
+                .catch((err) => {
+                    const listErr = err.response.data.errors;
+                    Object.values(listErr).forEach((error) => {
+                        this.$toast.error(error[0]);
+                    });
+                });
+        },
+        logoutAll() {
+            baseRequestBenhNhan.post('benh-nhan/logout-all', {
                 headers: {
                     Authorization: "Bearer " + localStorage.getItem("token_benh_nhan"),
                 },

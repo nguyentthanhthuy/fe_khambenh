@@ -136,9 +136,21 @@
                         </li>
                         
                         <li class="nav-item">
-                            <router-link to="/admin/thong-ke/benh-nhan-chuyen-khoa" class="nav-link">
+                            <router-link to="/admin/thong-ke/bac-si-theo-phong-kham" class="nav-link">
                                 <div class="parent-icon"><i class="bx bx-calendar"></i></div>
-                                <div class="menu-title">Bệnh nhân theo chuyên khoa</div>
+                                <div class="menu-title">Bác sĩ theo phòng khám</div>
+                            </router-link>
+                        </li>
+                        <li class="nav-item">
+                            <router-link to="/admin/thong-ke/lich-lam-viec-theo-phong-kham" class="nav-link">
+                                <div class="parent-icon"><i class="bx bx-calendar"></i></div>
+                                <div class="menu-title">Lịch làm việc theo phòng khám</div>
+                            </router-link>
+                        </li>
+                        <li class="nav-item">
+                            <router-link to="/admin/thong-ke/benh-nhan-theo-bac-si" class="nav-link">
+                                <div class="parent-icon"><i class="bx bx-calendar"></i></div>
+                                <div class="menu-title">Bệnh nhân theo bác sĩ</div>
                             </router-link>
                         </li>
                     </ul>

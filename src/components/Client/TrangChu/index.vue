@@ -153,7 +153,8 @@
                                                 </span>
                                             </div>
                                             <p class="flex-grow-1 mb-3">{{ value.mo_ta }}</p>
-                                            <router-link :to="`/bac-si/chi-tiet/${value.id_bac_si}`" class="btn btn-outline-primary w-100 mt-auto fw-semibold">Liên hệ tư
+                                            <router-link :to="`/bac-si/chi-tiet/${value.id_bac_si}`"
+                                                class="btn btn-outline-primary w-100 mt-auto fw-semibold">Liên hệ tư
                                                 vấn</router-link>
                                         </div>
                                     </div>
@@ -207,10 +208,10 @@
                                                     }}</b></h5>
                                             <hr>
                                             <b><i class="fa-solid fa-people-group"></i> {{ value.thanh_vien_to_chuc
-                                                }}</b>
+                                            }}</b>
                                             <hr>
                                             <b><i class="fa-solid fa-certificate"></i> <span>{{ value.qua_trinh_dao_tao
-                                                    }}</span></b>
+                                            }}</span></b>
                                             <button class="btn bg-gradient-scooter w-100 mt-3 text-light">Đặt khám
                                                 ngay</button>
                                         </div>
@@ -265,42 +266,58 @@
                                     <h4 class="fw-bold mb-4">
                                         <i class="fa-solid fa-calendar-plus me-3 text-primary"></i>Đặt lịch khám
                                     </h4>
-                                    <form>
-                                        <div class="mb-3">
-                                            <input type="text" class="form-control bg-light border-0"
-                                                placeholder="Họ và tên" required>
-                                        </div>
-                                        <div class="mb-3">
-                                            <input type="tel" class="form-control bg-light border-0"
-                                                placeholder="Số điện thoại" required>
-                                        </div>
-                                        <div class="mb-3">
-                                            <select class="form-select bg-light border-0">
-                                                <option>Chọn chuyên khoa</option>
-                                                <option>Nội khoa tổng quát</option>
-                                                <option>Tim mạch</option>
-                                                <option>Nha khoa</option>
-                                                <option>Thần kinh</option>
-                                                <option>Phụ khoa</option>
-                                                <option>Chỉnh hình</option>
+                                    <div class="mb-3">
+                                        <select class="form-select bg-light border-0"
+                                            v-model="dangKyLichKhamForm.id_chuyen_khoa" @change="loadBSTheoChuyenKhoa">
+                                            <option value="">Chọn chuyên khoa</option>
+                                            <option v-for="value in list_chuyen_khoa_client" :key="value.id"
+                                                :value="value.id">
+                                                {{ value.ten_chuyen_khoa }}
+                                            </option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <select class="form-select bg-light border-0"
+                                            v-model="dangKyLichKhamForm.id_bac_si"
+                                            :disabled="list_bac_si_by_chuyen_khoa.length === 0"
+                                            @change="onDoctorChange">
+                                            <option value="">Chọn bác sĩ</option>
+                                            <option v-for="value in list_bac_si_by_chuyen_khoa" :key="value.id"
+                                                :value="value.id">
+                                                {{ value.ho_ten }}
+                                            </option>
+                                        </select>
+                                    </div>
+                                    <div class="row mb-3">
+                                        <div class="col-12">
+                                            <select class="form-select bg-light border-0"
+                                                v-model="dangKyLichKhamForm.ngay_dat_hen"
+                                                :disabled="availableDates.length === 0" @change="onDateChange">
+                                                <option value="">Chọn ngày</option>
+                                                <option v-for="d in availableDates" :key="d" :value="d">{{ d }}</option>
                                             </select>
                                         </div>
-                                        <div class="row mb-3">
-                                            <div class="col-6">
-                                                <input type="date" class="form-control bg-light border-0">
-                                            </div>
-                                            <div class="col-6">
-                                                <input type="time" class="form-control bg-light border-0">
-                                            </div>
+                                    </div>
+                                    <div class="row mb-3">
+                                        <div class="col-12">
+                                            <select class="form-select bg-light border-0 mt-2"
+                                                v-model="dangKyLichKhamForm.thoi_gian_bat_dau"
+                                                :disabled="availableTimes.length === 0" @change="onTimeStartChange">
+                                                <option value="">Chọn thời gian bắt đầu</option>
+                                                <option v-for="t in availableTimes" :key="t.thoi_gian_bat_dau"
+                                                    :value="t.thoi_gian_bat_dau">
+                                                    {{ t.thoi_gian_bat_dau }}
+                                                </option>
+                                            </select>
                                         </div>
-                                        <div class="mb-3">
-                                            <textarea class="form-control bg-light border-0" rows="2"
-                                                placeholder="Ghi chú"></textarea>
-                                        </div>
-                                        <button class="btn btn-primary w-100 fw-bold py-3">
-                                            <i class="fa-solid fa-calendar-check me-2"></i>ĐẶT LỊCH NGAY
-                                        </button>
-                                    </form>
+                                    </div>
+                                    <div class="mb-3">
+                                        <textarea class="form-control bg-light border-0" rows="2"
+                                            v-model="dangKyLichKhamForm.ly_do_kham" placeholder="Lý do khám"></textarea>
+                                    </div>
+                                    <button class="btn btn-primary w-100 fw-bold py-3" @click="DangKyLichKham">
+                                        <i class="fa-solid fa-calendar-check me-2"></i>ĐẶT LỊCH NGAY
+                                    </button>
                                 </div>
                             </div>
                             <div class="col-md-4 mb-4">
@@ -407,8 +424,8 @@
 
         <!-- FAQ Section -->
         <div class="container mt-5">
-        <div class="card">
-            <div class="card-body">
+            <div class="card">
+                <div class="card-body">
                     <div class="row">
                         <div class="col-lg-12 text-center mb-4">
                             <h3 class="text-uppercase text-primary fw-bold">Câu hỏi thường gặp
@@ -516,13 +533,39 @@ export default {
         return {
             list: [],
             list_chuyen_khoa: [],
-            list_slide: []
+            list_chuyen_khoa_client: [],
+            list_slide: [],
+            list_bac_si_by_chuyen_khoa: [],
+            dangKyLichKhamForm: {
+                id_chuyen_khoa: '',
+                id_bac_si: '',
+                ngay_dat_hen: '',
+                thoi_gian_bat_dau: '',
+                thoi_gian_ket_thuc: '',
+                ly_do_kham: ''
+            },
+            availableDates: [],
+            availableTimes: [],
+
         }
     },
     mounted() {
         this.loadData();
+        this.loadChuyenKhoa();
     },
     methods: {
+        loadChuyenKhoa() {
+            axios
+                .get("http://127.0.0.1:8000/api/client/chuyen-khoa/data")
+                .then((res) => {
+                    this.list_chuyen_khoa_client = res.data.data;
+                }).catch((err) => {
+                    const listErr = err.response.data.errors;
+                    Object.values(listErr).forEach((error) => {
+                        this.$toast.error(error[0]);
+                    });
+                });
+        },
         loadData() {
             axios
                 .get("http://127.0.0.1:8000/api/home-page/data")
@@ -531,7 +574,88 @@ export default {
                     this.list_chuyen_khoa = res.data.data_chuyen_khoa.slice(0, 4);
                     this.list_slide = res.data.data_slide;
                 });
-        }
+        },
+        loadBSTheoChuyenKhoa() {
+            const today = new Date();
+            const to = new Date(today);
+            to.setDate(today.getDate() + 14);
+
+            const payload = {
+                id_chuyen_khoa: this.dangKyLichKhamForm.id_chuyen_khoa,
+                from_date: today.toISOString().split('T')[0],
+                to_date: to.toISOString().split('T')[0],
+            };
+
+            axios.post("http://127.0.0.1:8000/api/benh-nhan/bac-si/by-chuyen-khoa", payload, {
+                headers: {
+                    Authorization: "Bearer " + localStorage.getItem("token_benh_nhan")
+                }
+            }
+            ).then(res => {
+                this.list_bac_si_by_chuyen_khoa = res.data.data;
+            }).catch((err) => {
+                const listErr = err.response.data.errors;
+                Object.values(listErr).forEach((error) => {
+                    this.$toast.error(error[0]);
+                });
+            });
+        },
+        DangKyLichKham() {
+            axios
+                .post("http://127.0.0.1:8000/api/benh-nhan/dat-lich-kham", this.dangKyLichKhamForm, {
+                    headers: {
+                        Authorization: "Bearer " + localStorage.getItem("token_benh_nhan"),
+                    }
+                })
+                .then((res) => {
+                    this.$toast.success(res.data.message);
+                    this.dangKyLichKhamForm = {
+                    };
+                })
+                .catch((err) => {
+                    const listErr = err.response.data.errors;
+                    Object.values(listErr).forEach((error) => {
+                        this.$toast.error(error[0]);
+                    });
+                });
+        },  
+         onDoctorChange() {
+            this.availableDates = [];
+            this.availableTimes = [];
+            this.dangKyLichKhamForm.ngay_dat_hen = '';
+            this.dangKyLichKhamForm.thoi_gian_bat_dau = '';
+            this.dangKyLichKhamForm.thoi_gian_ket_thuc = '';
+
+            const bs = this.list_bac_si_by_chuyen_khoa.find(b => b.id === this.dangKyLichKhamForm.id_bac_si);
+             if (!bs) return;
+             const lich = Array.isArray(bs.lich_lam_viec) ? bs.lich_lam_viec : (Array.isArray(bs.lich_con_trong) ? bs.lich_con_trong : []);
+             if (!Array.isArray(lich) || lich.length === 0) return;
+             const uniqueDates = [...new Set(lich.map(x => x.ngay_lam_viec))].sort();
+            this.availableDates = uniqueDates;
+            if (uniqueDates.length > 0) {
+                this.dangKyLichKhamForm.ngay_dat_hen = uniqueDates[0];
+                this.onDateChange();
+            }
+        },
+         onDateChange() {
+             const bs = this.list_bac_si_by_chuyen_khoa.find(b => b.id === this.dangKyLichKhamForm.id_bac_si);
+             if (!bs) return;
+             const lich = Array.isArray(bs.lich_lam_viec) ? bs.lich_lam_viec : (Array.isArray(bs.lich_con_trong) ? bs.lich_con_trong : []);
+             const slots = lich.filter(x => x.ngay_lam_viec === this.dangKyLichKhamForm.ngay_dat_hen);
+
+            this.availableTimes = slots.sort((a, b) => a.thoi_gian_bat_dau.localeCompare(b.thoi_gian_bat_dau));
+
+            this.dangKyLichKhamForm.thoi_gian_bat_dau = '';
+            this.dangKyLichKhamForm.thoi_gian_ket_thuc = '';
+            if (this.availableTimes.length > 0) {
+                this.dangKyLichKhamForm.thoi_gian_bat_dau = this.availableTimes[0].thoi_gian_bat_dau;
+                this.dangKyLichKhamForm.thoi_gian_ket_thuc = this.availableTimes[0].thoi_gian_ket_thuc;
+            }
+        },
+        onTimeStartChange() {
+            const sel = this.availableTimes.find(t => t.thoi_gian_bat_dau === this.dangKyLichKhamForm.thoi_gian_bat_dau);
+            this.dangKyLichKhamForm.thoi_gian_ket_thuc = sel ? sel.thoi_gian_ket_thuc : '';
+        },
     },
 }
 </script>

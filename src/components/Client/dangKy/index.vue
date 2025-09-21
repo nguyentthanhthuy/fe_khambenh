@@ -110,13 +110,13 @@ export default {
     methods: {
         dangky(){
             axios
-                .post("http://127.0.0.1:8000/api/client/dang-ky",this.dangKyForm)
+                .post("http://127.0.0.1:8000/api/benh-nhan/register",this.dangKyForm)
                 .then(response=>{
                     if(response.data.status){
-                        this.$toast.success(response.data.message || 'Đăng ký thành công');
+                        this.$toast.success(response.data.message);
                         this.$router.push('/login');
                     }else{
-                        this.$toast.error(response.data.message || 'Đăng ký không thành công');
+                        this.$toast.error(response.data.message);
                     }
                 })
                 .catch(err => {

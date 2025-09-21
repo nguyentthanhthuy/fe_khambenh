@@ -1,315 +1,137 @@
 <template>
     <div class="row">
-        <div class="col-lg-12">
-            <div class="card radius-10 border-top border-0 border-3 border-info">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
                 <div class="card-header d-flex justify-content-between align-items-center">
-                    <h4 class="mt-2">Lịch Làm Việc Cá Nhân</h4>
+                    <h5 class="mb-0">Lịch cá nhân tuần này</h5>
                     <div>
-                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#themLichModal">
-                            <i class="bx bx-plus me-1"></i>Thêm lịch làm việc
+                        <button class="btn btn-outline-secondary btn-sm me-2" @click="changeWeek(-1)">
+                            <i class='bx bx-chevron-left'></i> Tuần trước
+                        </button>
+                        <button class="btn btn-outline-secondary btn-sm" @click="changeWeek(1)">
+                            Tuần sau <i class='bx bx-chevron-right'></i>
                         </button>
                     </div>
                 </div>
                 <div class="card-body">
-                    <div class="row">
-                        <div class="col-md-3">
-                            <div class="card border-0 shadow-sm">
-                                <div class="card-body">
-                                    <div class="d-flex align-items-center justify-content-between mb-2">
-                                        <button class="btn btn-sm btn-light">
-                                            <i class='bx bx-chevron-left'></i>
-                                        </button>
-                                        <div class="d-flex align-items-center">
-                                            <input type="month" class="form-control form-control-sm mx-2" value="2024-03">
-                                        </div>
-                                        <button class="btn btn-sm btn-light">
-                                            <i class='bx bx-chevron-right'></i>
-                                        </button>
+                    <div class="mb-2 fw-semibold">{{ weekTitle }}</div>
+                    <div class="row g-0 border rounded">
+                        <div class="col-12">
+                            <div class="row g-0">
+                                <div class="col" v-for="day in weekDays" :key="day.name">
+                                    <div class="p-2 bg-light border-end text-center fw-bold">
+                                        {{ day.name }}<br>
+                                        <small class="text-muted">{{ day.date }}</small>
                                     </div>
                                 </div>
                             </div>
-                            <div class="card border-0 shadow-sm mb-4">
-                                <div class="card-body">
-                                    <div class="mb-2">
-                                        <div class="d-flex align-items-center">
-                                            <div class="bg-success rounded me-2" style="width: 20px; height: 20px;">
+                        </div>
+                        <div class="col-12">
+                            <div class="row g-0" style="min-height: 360px;">
+                                <div class="col border-end" v-for="(day, idx) in weekDays" :key="idx">
+                                    <div class="p-2 h-100" style="min-height: 360px;">
+                                        <div v-for="item in getSchedulesForDay(day.date)" :key="item.id || item.ngay_lam_viec + item.thoi_gian_bat_dau" class="mb-2 p-2 border rounded bg-light">
+                                            <div class="small text-muted">
+                                                <span class="badge bg-success me-1" v-if="isMorning(item)">Sáng</span>
+                                                <span class="badge bg-info text-dark me-1" v-if="isAfternoon(item)">Chiều</span>
+                                                <span class="badge bg-warning text-dark me-1" v-if="isEvening(item)">Tối</span>
                                             </div>
-                                            <span>Ca sáng (8:00 - 12:00)</span>
+                                            <div class="small text-muted">{{ item.thoi_gian_bat_dau }} - {{ item.thoi_gian_ket_thuc }}</div>
                                         </div>
-                                    </div>
-                                    <div class="mb-2">
-                                        <div class="d-flex align-items-center">
-                                            <div class="bg-info rounded me-2" style="width: 20px; height: 20px;"></div>
-                                            <span>Ca chiều (13:00 - 17:00)</span>
-                                        </div>
-                                    </div>
-                                    <div class="mb-2">
-                                        <div class="d-flex align-items-center">
-                                            <div class="bg-warning rounded me-2" style="width: 20px; height: 20px;">
-                                            </div>
-                                            <span>Ca tối (18:00 - 21:00)</span>
-                                        </div>
-                                    </div>
-                                    <div>
-                                        <div class="d-flex align-items-center">
-                                            <div class="bg-secondary rounded me-2" style="width: 20px; height: 20px;">
-                                            </div>
-                                            <span>Đã khóa</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="card border-0 shadow-sm">
-                                <div class="card-header bg-light">
-                                    <h6 class="mb-0">Thống kê</h6>
-                                </div>
-                                <div class="card-body">
-                                    <div class="mb-2">
-                                        <div class="d-flex justify-content-between">
-                                            <span>Tổng số ca:</span>
-                                            <strong>12</strong>
-                                        </div>
-                                    </div>
-                                    <div class="mb-2">
-                                        <div class="d-flex justify-content-between">
-                                            <span>Ca sáng:</span>
-                                            <strong>5</strong>
-                                        </div>
-                                    </div>
-                                    <div class="mb-2">
-                                        <div class="d-flex justify-content-between">
-                                            <span>Ca chiều:</span>
-                                            <strong>4</strong>
-                                        </div>
-                                    </div>
-                                    <div>
-                                        <div class="d-flex justify-content-between">
-                                            <span>Ca tối:</span>
-                                            <strong>3</strong>
+                                        <div v-if="getSchedulesForDay(day.date).length === 0" class="text-center text-muted py-3 small">
+                                            Không có lịch
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-9">
-                            <div class="card border-0 shadow-sm">
-                                <div class="card-body">
-                                    <div class="table-responsive">
-                                        <table class="table table-bordered">
-                                            <thead>
-                                                <tr class="text-center bg-light">
-                                                    <th>Thứ 2</th>
-                                                    <th>Thứ 3</th>
-                                                    <th>Thứ 4</th>
-                                                    <th>Thứ 5</th>
-                                                    <th>Thứ 6</th>
-                                                    <th>Thứ 7</th>
-                                                    <th>Chủ nhật</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                <tr class="text-center">
-                                                    <td class="bg-light">
-                                                        <div class="position-relative h-100">
-                                                            <div class="small mb-2 text-muted">26</div>
-                                                            <button class="btn btn-sm btn-light position-absolute bottom-0 start-50 translate-middle-x mb-1">
-                                                                <i class="bx bx-plus"></i>
-                                                            </button>
-                                                        </div>
-                                                    </td>
-                                                    <td class="bg-light">
-                                                        <div class="position-relative h-100">
-                                                            <div class="small mb-2 text-muted">27</div>
-                                                            <button class="btn btn-sm btn-light position-absolute bottom-0 start-50 translate-middle-x mb-1">
-                                                                <i class="bx bx-plus"></i>
-                                                            </button>
-                                                        </div>
-                                                    </td>
-                                                    <td class="bg-light">
-                                                        <div class="position-relative h-100">
-                                                            <div class="small mb-2 text-muted">28</div>
-                                                            <button class="btn btn-sm btn-light position-absolute bottom-0 start-50 translate-middle-x mb-1">
-                                                                <i class="bx bx-plus"></i>
-                                                            </button>
-                                                        </div>
-                                                    </td>
-                                                    <td class="bg-light">
-                                                        <div class="position-relative h-100">
-                                                            <div class="small mb-2 text-muted">29</div>
-                                                            <button class="btn btn-sm btn-light position-absolute bottom-0 start-50 translate-middle-x mb-1">
-                                                                <i class="bx bx-plus"></i>
-                                                            </button>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="position-relative h-100">
-                                                            <div class="small mb-2">1</div>
-                                                            <div class="d-flex justify-content-center">
-                                                                <span class="badge bg-success me-1" style="cursor: pointer" data-bs-toggle="modal" data-bs-target="#themLichModal">
-                                                                    Ca sáng
-                                                                </span>
-                                                            </div>
-                                                            <button class="btn btn-sm btn-light position-absolute bottom-0 start-50 translate-middle-x mb-1">
-                                                                <i class="bx bx-plus"></i>
-                                                            </button>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="position-relative h-100">
-                                                            <div class="small mb-2">2</div>
-                                                            <div class="d-flex justify-content-center">
-                                                                <span class="badge bg-info me-1" style="cursor: pointer" data-bs-toggle="modal" data-bs-target="#themLichModal">
-                                                                    Ca chiều
-                                                                </span>
-                                                            </div>
-                                                            <button class="btn btn-sm btn-light position-absolute bottom-0 start-50 translate-middle-x mb-1">
-                                                                <i class="bx bx-plus"></i>
-                                                            </button>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="position-relative h-100">
-                                                            <div class="small mb-2">3</div>
-                                                            <div class="d-flex justify-content-center">
-                                                                <span class="badge bg-warning me-1" style="cursor: pointer" data-bs-toggle="modal" data-bs-target="#themLichModal">
-                                                                    Ca tối
-                                                                </span>
-                                                            </div>
-                                                            <button class="btn btn-sm btn-light position-absolute bottom-0 start-50 translate-middle-x mb-1">
-                                                                <i class="bx bx-plus"></i>
-                                                            </button>
-                                                        </div>
-                                                    </td>
-                                                </tr>
-                                                <!-- Thêm 4 tuần nữa tương tự -->
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
                     </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="modal fade" id="xoaLichModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLabel">Xóa Lịch Làm Việc</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <div class="alert alert-danger border-0 bg-danger alert-dismissible fade show py-2">
-                        <div class="d-flex align-items-center">
-                            <div class="font-35 text-white"><i class="bx bxs-message-square-x"></i></div>
-                            <div class="ms-3">
-                                <h6 class="mb-0 text-white">Cảnh Báo!</h6>
-                                <div class="text-white">Bạn có chắc chắn xóa lịch làm việc <b>01/03/2024</b> này không!</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
-                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Xác Nhận</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="modal fade" id="themLichModal" tabindex="-1">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header text-white bg-primary">
-                    <h5 class="modal-title text-white">Thêm Lịch Làm Việc</h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">
-                    <div class="mb-3">
-                        <label class="form-label">Ngày <span class="text-danger">*</span></label>
-                        <input type="date" class="form-control" value="2024-03-01" required>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Ca làm việc <span class="text-danger">*</span></label>
-                        <select class="form-select" required>
-                            <option value="">-- Chọn ca làm việc --</option>
-                            <option value="Sáng">Ca sáng (8:00 - 12:00)</option>
-                            <option value="Chiều">Ca chiều (13:00 - 17:00)</option>
-                            <option value="Tối">Ca tối (18:00 - 21:00)</option>
-                        </select>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Tình trạng</label>
-                        <select class="form-select">
-                            <option value="1">Đang mở</option>
-                            <option value="0">Đã khóa</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
-                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">
-                        <i class='bx bx-save me-1'></i>Thêm mới
-                    </button>
                 </div>
             </div>
         </div>
     </div>
 </template>
-
 <script>
+import baseRequestBacsi from '../../../core/baseRequestBacsi';
+
 export default {
-    name: 'LichCaNhan'
+    data() {
+        return {
+            currentWeek: new Date(),
+            schedules: [],
+        };
+    },
+    computed: {
+        weekTitle() {
+            const start = this.getWeekStart(this.currentWeek);
+            const end = new Date(start);
+            end.setDate(start.getDate() + 6);
+            return `${this.formatDate(start)} - ${this.formatDate(end)}`;
+        },
+        weekDays() {
+            const start = this.getWeekStart(this.currentWeek);
+            const days = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'Chủ nhật'];
+            return days.map((name, index) => {
+                const date = new Date(start);
+                date.setDate(start.getDate() + index);
+                return { name, date: this.formatDate(date) };
+            });
+        },
+    },
+    mounted() {
+        this.loadSchedules();
+    },
+    methods: {
+        getWeekStart(date) {
+            const d = new Date(date);
+            const day = d.getDay();
+            const diff = d.getDate() - day + (day === 0 ? -6 : 1);
+            d.setDate(diff);
+            d.setHours(0, 0, 0, 0);
+            return d;
+        },
+        formatDate(date) {
+            return date.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
+        },
+        changeWeek(step) {
+            const n = new Date(this.currentWeek);
+            n.setDate(n.getDate() + step * 7);
+            this.currentWeek = n;
+            this.loadSchedules();
+        },
+        getSchedulesForDay(dateStr) {
+            return this.schedules.filter(s => this.formatDate(new Date(s.ngay_lam_viec)) === dateStr);
+        },
+        isMorning(item) {
+            return item.thoi_gian_bat_dau && item.thoi_gian_bat_dau < '12:00';
+        },
+        isAfternoon(item) {
+            return item.thoi_gian_bat_dau && item.thoi_gian_bat_dau >= '12:00' && item.thoi_gian_bat_dau < '18:00';
+        },
+        isEvening(item) {
+            return item.thoi_gian_bat_dau && item.thoi_gian_bat_dau >= '18:00';
+        },
+        loadSchedules() {
+            const start = this.getWeekStart(this.currentWeek);
+            const end = new Date(start);
+            end.setDate(start.getDate() + 6);
+            baseRequestBacsi.get('bac-si/lich-lam-viec/data', {
+                headers: {
+                    Authorization: "Bearer " + localStorage.getItem("token_bac_si"),
+                },
+            })
+                .then(res => {
+                    this.schedules = res.data.data;
+                })
+                .catch((res) => {
+                    const list = Object.values(res.response.data.errors);
+                    list.forEach((v) => {
+                        this.$toast.error(v[0]);
+                    });
+                });
+        },
+    }
 }
 </script>
-
-<style scoped>
-.badge {
-    font-weight: 500;
-    padding: 0.5em 1em;
-}
-
-.table td {
-    padding: 0.5rem;
-    height: 120px;
-    width: 14.28%;
-}
-
-.table td>div {
-    min-height: 100px;
-}
-
-.modal-body label.form-label {
-    font-weight: 500;
-}
-
-.form-control:focus,
-.form-select:focus {
-    border-color: #86b7fe;
-    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
-}
-
-.btn-light {
-    background-color: #f8f9fa;
-    border-color: #ddd;
-}
-
-.btn-light:hover {
-    background-color: #e9ecef;
-    border-color: #ddd;
-}
-
-.bx-chevron-left,
-.bx-chevron-right {
-    font-size: 1.2rem;
-    line-height: 1;
-}
-
-input[type="month"] {
-    min-width: 150px;
-}
+<style>
 </style>
