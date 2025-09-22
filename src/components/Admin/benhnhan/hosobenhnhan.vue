@@ -483,6 +483,8 @@ export default {
                 .then(response => {
                     if (response.data.status) {
                         this.list_benh_nhan = response.data.data;
+                    } else {
+                        this.$toast.error(response.data.message);
                     }
                 })
                 .catch((res) => {
@@ -497,6 +499,8 @@ export default {
                 .then(response => {
                     if (response.data.status) {
                         this.list_bac_si = response.data.data;
+                    } else {
+                        this.$toast.error(response.data.message);
                     }
                 })
                 .catch((res) => {
@@ -511,6 +515,8 @@ export default {
                 .then((res) => {
                     if (res.data.status) {
                         this.list_ho_so = res.data.data;
+                    } else {
+                        this.$toast.error(res.data.message);
                     }
                 })
                 .catch((res) => {

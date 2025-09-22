@@ -63,8 +63,8 @@
                                     </td>
                                     <td class="text-center">
                                         <button class="btn btn-info me-1"
-                                            v-on:click="Object.assign(view_lich_su_kham, value); loadLichSuKham()" data-bs-toggle="modal"
-                                            data-bs-target="#lichSuKhamModal">
+                                            v-on:click="Object.assign(view_lich_su_kham, value); loadLichSuKham()"
+                                            data-bs-toggle="modal" data-bs-target="#lichSuKhamModal">
                                             <i class='bx bx-history'></i>
                                         </button>
                                         <button v-on:click="Object.assign(update_benh_nhan, value)"
@@ -246,8 +246,10 @@
                                             <p><span>Số Điện Thoại:</span> {{ view_lich_su_kham.so_dien_thoai }}</p>
                                         </div>
                                         <div class="col-md-6">
-                                            <p><span>Ngày Sinh:</span> <b>{{ formatDate(view_lich_su_kham.ngay_sinh) }}</b></p>
-                                            <p><span>Giới Tính:</span> <b>{{ view_lich_su_kham.gioi_tinh == 1 ? 'Nam' : 'Nữ' }}</b></p>
+                                            <p><span>Ngày Sinh:</span> <b>{{ formatDate(view_lich_su_kham.ngay_sinh)
+                                                    }}</b></p>
+                                            <p><span>Giới Tính:</span> <b>{{ view_lich_su_kham.gioi_tinh == 1 ? 'Nam' :
+                                                    'Nữ' }}</b></p>
                                             <p><span>Địa Chỉ:</span> <b>{{ view_lich_su_kham.dia_chi }}</b></p>
                                         </div>
                                     </div>
@@ -255,7 +257,7 @@
                             </div>
                         </div>
                     </div>
-                    
+
                     <!-- Bảng lịch sử khám -->
                     <div class="table-responsive">
                         <table class="table table-bordered table-hover">
@@ -281,15 +283,17 @@
                                     <th class="text-center">{{ index + 1 }}</th>
                                     <td class="text-center">{{ formatDate(value.ngay_dat_hen) }}</td>
                                     <td class="text-center align-middle">
-                                        {{ formatTime(value.thoi_gian_bat_dau) }} - {{ formatTime(value.thoi_gian_ket_thuc) }}
+                                        {{ formatTime(value.thoi_gian_bat_dau) }} - {{
+                                        formatTime(value.thoi_gian_ket_thuc) }}
                                     </td>
                                     <td class="align-middle">{{ value.ly_do_kham }}</td>
                                     <td class="align-middle">
-                                        <span>{{ value.ten_bac_si}}</span>
+                                        <span>{{ value.ten_bac_si }}</span>
                                     </td>
-                                    <td class="align-middle">{{ value.ten_phong_kham}}</td>
+                                    <td class="align-middle">{{ value.ten_phong_kham }}</td>
                                     <td class="text-center">
-                                        <button v-if="value.trang_thai_dat_lich == 1" class="btn btn-success align-middle">
+                                        <button v-if="value.trang_thai_dat_lich == 1"
+                                            class="btn btn-success align-middle">
                                             Đã Khám
                                         </button>
                                         <button v-else class="btn btn-warning align-middle">
@@ -367,13 +371,19 @@ export default {
                 .then((res) => {
                     if (res.data.status) {
                         this.list_benh_nhan = res.data.data;
+                    } else {
+                        this.$toast.error(res.data.message);
                     }
                 });
         },
         timKiem() {
             baseRequestAdmin.post('admin/benh-nhan/search', this.tim_kiem)
                 .then((res) => {
-                    this.list_benh_nhan = res.data.data;
+                    if (res.data.status) {
+                        this.list_benh_nhan = res.data.data;
+                    } else {
+                        this.$toast.error(res.data.message);
+                    }
                 });
         },
         ThemMoiBenhNhan() {
@@ -399,6 +409,8 @@ export default {
                     if (res.data.status) {
                         this.$toast.success(res.data.message)
                         this.loadData();
+                    } else {
+                        this.$toast.error(res.data.message);
                     }
                 })
                 .catch((err) => {
@@ -414,6 +426,8 @@ export default {
                     if (res.data.status) {
                         this.$toast.success(res.data.message)
                         this.loadData();
+                    } else {
+                        this.$toast.error(res.data.message);
                     }
                 })
                 .catch((err) => {
@@ -452,11 +466,11 @@ export default {
                         this.$toast.error(res.data.message);
                         this.lich_su_kham = [];
                     }
-                })
-                .catch((err) => {
-                    console.error('Lỗi khi tải lịch sử khám:', err);
-                    this.$toast.error('Không thể tải lịch sử khám bệnh');
-                    this.lich_su_kham = [];
+                }).catch((err) => {
+                    const listErr = err.response.data.errors;
+                    Object.values(listErr).forEach((error) => {
+                        this.$toast.error(error[0]);
+                    });
                 });
         },
         formatDate(dateString) {

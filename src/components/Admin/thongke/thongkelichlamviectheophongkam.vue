@@ -151,10 +151,17 @@ export default {
         }
       })
         .then(res => {
-          this.danhSachPhongKham = res.data.data;
+          if (res.data.status) {
+            this.danhSachPhongKham = res.data.data;
+          } else {
+            this.$toast.error(res.data.message);
+          }
         })
         .catch((err) => {
-          console.log(err);
+          const listErr = err.response.data.errors;
+          Object.values(listErr).forEach((error) => {
+            this.$toast.error(error[0]);
+          });
         });
     },
     loadData() {
@@ -178,13 +185,17 @@ export default {
         }
       })
         .then(res => {
+          if (res.data.status) {
           this.lichLamViecData = res.data.data;
           this.arrayTenPhongKham = res.data.array_ten_phong_kham;
           this.arrayTongLichLamViec = res.data.array_tong_lich_lam_viec;
           this.chartData.labels = this.arrayTenPhongKham;
           this.chartData.datasets[0].data = this.arrayTongLichLamViec;
           this.loaded = true;
-          this.$toast.success('Tải dữ liệu thống kê thành công');
+          this.$toast.success(res.data.message);
+          } else {
+            this.$toast.error(res.data.message);
+          }
         })
         .catch((err) => {
           this.loaded = false;

@@ -290,6 +290,13 @@
                                     </div>
                                     <div class="row mb-3">
                                         <div class="col-12">
+                                            <input type="text" class="form-control bg-light border-0"
+                                                :value="list_bac_si_by_chuyen_khoa.find(b => b.id === dangKyLichKhamForm.id_bac_si)?.don_gia_kham_formatted || ''"
+                                                placeholder="Đơn giá khám" readonly>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-3">
+                                        <div class="col-12">
                                             <select class="form-select bg-light border-0"
                                                 v-model="dangKyLichKhamForm.ngay_dat_hen"
                                                 :disabled="availableDates.length === 0" @change="onDateChange">
@@ -592,7 +599,11 @@ export default {
                 }
             }
             ).then(res => {
-                this.list_bac_si_by_chuyen_khoa = res.data.data;
+                if(res.data.status) {
+                    this.list_bac_si_by_chuyen_khoa = res.data.data;
+                } else {
+                    this.$toast.error(res.data.message);
+                }
             }).catch((err) => {
                 const listErr = err.response.data.errors;
                 Object.values(listErr).forEach((error) => {
@@ -608,15 +619,28 @@ export default {
                     }
                 })
                 .then((res) => {
-                    this.$toast.success(res.data.message);
-                    this.dangKyLichKhamForm = {
-                    };
+                    if(res.data.status) {
+                        this.$toast.success(res.data.message);
+                        this.dangKyLichKhamForm = {
+                        };
+                        this.$router.push('/lich-hen-cua-toi');
+                    } else {
+                        this.$toast.error(res.data.message);
+                    }
                 })
                 .catch((err) => {
-                    const listErr = err.response.data.errors;
-                    Object.values(listErr).forEach((error) => {
-                        this.$toast.error(error[0]);
-                    });
+                    if (err.response && err.response.data) {
+                        if (err.response.data.message) {
+                            this.$toast.error(err.response.data.message);
+                        } else if (err.response.data.errors) {
+                            const listErr = err.response.data.errors;
+                            Object.values(listErr).forEach((error) => {
+                                this.$toast.error(error[0]);
+                            });
+                        }
+                    } else {
+                        this.$toast.error('Có lỗi xảy ra, vui lòng thử lại');
+                    }
                 });
         },  
          onDoctorChange() {

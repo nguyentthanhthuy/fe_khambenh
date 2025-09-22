@@ -226,6 +226,7 @@ export default {
         }
       })
         .then(res => {
+          if (res.data.status) {
           this.chiTietData = res.data.data;
           this.arrayTenBacSi = res.data.array_ten_bac_si;
           this.arrayTongBenhNhan = res.data.array_tong_benh_nhan;
@@ -242,7 +243,10 @@ export default {
           this.chartData.labels = this.arrayTenBacSi;
           this.chartData.datasets[0].data = this.arrayTongBenhNhan;
           this.loaded = true;
-          this.$toast.success('Tải dữ liệu thống kê thành công');
+          this.$toast.success(res.data.message);
+          } else {
+            this.$toast.error(res.data.message);
+          }
         })
         .catch((err) => {
           this.loaded = false;

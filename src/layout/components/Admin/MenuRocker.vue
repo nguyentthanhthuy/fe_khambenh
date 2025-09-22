@@ -90,6 +90,13 @@
                         <div class="menu-title">Quản lý Phòng khám</div>
                     </router-link>
                 </li>
+                <!-- Quản lý Slide -->
+                <li class="nav-item">
+                    <router-link to="/admin/slide" class="nav-link">
+                        <div class="parent-icon"><i class="bx bx-slideshow"></i></div>
+                        <div class="menu-title">Quản lý Slide</div>
+                    </router-link>
+                </li>
 
                 <!-- Phân quyền -->
                 <li class="nav-item dropdown">

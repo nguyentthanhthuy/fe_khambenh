@@ -248,6 +248,8 @@ export default {
         .then((res) => {
           if (res.data.status) {
             this.list_chuyen_khoa = res.data.data;
+          } else {
+            this.$toast.error(res.data.message);
           }
         });
     },
@@ -256,6 +258,8 @@ export default {
         .then((res) => {
           if (res.data.status) {
             this.list_chuyen_khoa = res.data.data;
+          } else {
+            this.$toast.error(res.data.message);
           }
         })
         .catch((err) => {
@@ -290,6 +294,8 @@ export default {
             this.$toast.success(res.data.message)
             this.loadData();
             this.delete_chuyen_khoa = { ten_chuyen_khoa: '', mo_ta: '', id: '', tinh_trang: '' };
+          } else {
+            this.$toast.error(res.data.message);
           }
         })
         .catch((err) => {
@@ -307,7 +313,7 @@ export default {
             this.loadData();
           } else {
             this.$toast.error(res.data.message);
-          }
+            }
         })
         .catch((err) => {
           const listErr = err.response.data.errors;
@@ -325,6 +331,8 @@ export default {
             this.update_chuyen_khoa = {
 
             };
+          } else {
+            this.$toast.error(res.data.message);
           }
         })
         .catch((err) => {

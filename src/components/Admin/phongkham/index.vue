@@ -354,6 +354,8 @@ export default {
         .then((res) => {
           if (res.data.status) {
             this.list_phong_kham = res.data.data;
+          } else {
+            this.$toast.error(res.data.message);
           }
         });
     },
@@ -362,6 +364,8 @@ export default {
         .then((res) => {
           if (res.data.status) {
             this.list_phong_kham = res.data.data;
+          } else {
+            this.$toast.error(res.data.message);
           }
         })
         .catch((err) => {
@@ -396,6 +400,8 @@ export default {
             this.$toast.success(res.data.message)
             this.loadData();
             this.delete_phong_kham = { ten_phong_kham: '', email: '', dia_chi: '', so_dien_thoai: '', mo_ta: '', anh_banner: '', tinh_trang: 1, id: '' };
+          } else {
+            this.$toast.error(res.data.message);
           }
         })
         .catch((err) => {
@@ -436,6 +442,8 @@ export default {
               mo_ta: '',
               anh_banner: '',
               tinh_trang: 1, id: '' };
+          } else {
+            this.$toast.error(res.data.message);
           }
         })
         .catch((err) => {

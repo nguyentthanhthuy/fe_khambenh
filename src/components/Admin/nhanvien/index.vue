@@ -281,6 +281,8 @@ export default {
                 .then(response => {
                     if (response.data.status) {
                         this.list_chuc_vu = response.data.data;
+                    } else {
+                        this.$toast.error(response.data.message);
                     }
                 })
                 .catch((res) => {
@@ -295,6 +297,8 @@ export default {
                 .then((res) => {
                     if (res.data.status) {
                         this.list_nhan_vien = res.data.data;
+                    } else {
+                        this.$toast.error(res.data.message);
                     }
                 })
                 .catch((res) => {
@@ -309,6 +313,8 @@ export default {
                 .then((res) => {
                     if (res.data.status) {
                         this.list_nhan_vien = res.data.data;
+                    } else {
+                        this.$toast.error(res.data.message);
                     }
                 })
                 .catch((err) => {
@@ -341,6 +347,8 @@ export default {
                         this.$toast.success(res.data.message)
                         this.loadData();
                         this.delete_nhan_vien = { ho_ten: "", email: "", so_dien_thoai: "", id_chuc_vu: "", id:'', password:'', tinh_trang: 1 };
+                    } else {
+                        this.$toast.error(res.data.message);
                     }
                 })
                 .catch((err) => {
@@ -361,8 +369,10 @@ export default {
                     }
                 })
                 .catch((err) => {
-                    console.error('Lỗi thay đổi trạng thái:', err);
-                    this.$toast.error('Không thể thay đổi trạng thái nhân viên');
+                    const listErr = err.response.data.errors;
+                    Object.values(listErr).forEach((error) => {
+                        this.$toast.error(error[0]);
+                    });
                 });
         },
         CapNhatNhanVien(){
@@ -372,6 +382,8 @@ export default {
                         this.$toast.success(res.data.message)
                         this.loadData();
                         this.update_nhan_vien = { ho_ten: "", email: "", so_dien_thoai: "", id_chuc_vu: "", password: "", id: "", tinh_trang: 1 };
+                    } else {
+                        this.$toast.error(res.data.message);
                     }
                 })
                 .catch((err) => {

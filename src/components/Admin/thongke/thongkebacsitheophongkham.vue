@@ -168,13 +168,17 @@ export default {
         }
       })
       .then(res => {
+        if (res.data.status) {
         this.bacSiData = res.data.data;
         this.arrayTenPhongKham = res.data.array_ten_phong_kham;
         this.arrayTongBacSi = res.data.array_tong_bac_si;
         this.chartData.labels = this.arrayTenPhongKham;
         this.chartData.datasets[0].data = this.arrayTongBacSi;
         this.loaded = true;
-        this.$toast.success('Tải dữ liệu thống kê thành công');
+        this.$toast.success(res.data.message);
+        } else {
+          this.$toast.error(res.data.message);
+        }
       })
       .catch((err) => {
         this.loaded = false;
