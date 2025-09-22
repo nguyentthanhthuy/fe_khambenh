@@ -370,7 +370,11 @@ export default {
                 }
             })
                 .then(res => {
-                    this.list_bac_si = res.data.data;
+                    if(res.data.status) {
+                        this.list_bac_si = res.data.data;
+                    } else {
+                        this.$toast.error(res.data.message);
+                    }
                 }).catch((res) => {
                     const list = Object.values(res.response.data.errors);
                     list.forEach((v) => {
@@ -385,9 +389,13 @@ export default {
                 }
             }).then(res => {
                 if (res.data.status === true) {
-                    this.list_lich_lam_viec = res.data.data || [];
+                    if(res.data.status) {
+                        this.list_lich_lam_viec = res.data.data || [];
+                    } else {
+                        this.$toast.error(res.data.message);
+                    }
                 } else {
-                    this.$toast.error('Không thể tải dữ liệu lịch làm việc');
+                    this.$toast.error(res.data.message);
                     this.list_lich_lam_viec = [];
                 }
             }).catch((res) => {
@@ -418,7 +426,7 @@ export default {
                         ho_ten: doctorInfo ? doctorInfo.ho_ten : 'Bác sĩ'
                     }));
                 } else {
-                    this.$toast.error(res.data.message || 'Không thể tải lịch làm việc của bác sĩ');
+                    this.$toast.error(res.data.message);
                     this.list_lich_lam_viec_bac_si = [];
                 }
             }).catch((res) => {
@@ -472,7 +480,7 @@ export default {
                     const modal = bootstrap.Modal.getInstance(document.getElementById('themLichModaduoilich'));
                     if (modal) modal.hide();
                 } else {
-                    this.$toast.error(res.data.message || 'Có lỗi xảy ra');
+                    this.$toast.error(res.data.message);
                 }
             }).catch((res) => {
                 if (res.response && res.response.data && res.response.data.errors) {
@@ -483,7 +491,7 @@ export default {
                 } else if (res.response && res.response.data && res.response.data.message) {
                     this.$toast.error(res.response.data.message);
                 } else {
-                    this.$toast.error('Có lỗi xảy ra khi tạo lịch làm việc');
+                    this.$toast.error(res.data.message);
                 }
             });
         },

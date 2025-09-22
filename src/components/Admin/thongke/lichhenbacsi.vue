@@ -141,6 +141,7 @@ export default {
           }
         })
           .then(res => {
+            if (res.data.status) {
             this.lichHenData = res.data.data;
             this.arrayTenBacSi = res.data.array_ten_bac_si;
             this.arrayTongLichHen = res.data.array_tong_lich_hen;
@@ -148,6 +149,10 @@ export default {
             this.chartData.datasets[0].data = this.arrayTongLichHen;
             this.loaded = true;
             this.$toast.success(res.data.message);
+            } else {
+              this.$toast.error(res.data.message);
+            }
+            
           })
           .catch((err) => {
             this.loaded = false;

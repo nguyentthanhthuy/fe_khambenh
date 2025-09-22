@@ -1,56 +1,76 @@
 <template>
     <div class="row">
         <div class="col-lg-12">
-            <div class="card radius-10 border-top border-0 border-3 border-info">
-                <div class="card-header d-flex justify-content-between align-items-center">
-                    <h4 class="mt-2">Quản Lý Slide</h4>
-                    <div>
-                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#themSlideModal">
-                            <i class="bx bx-plus me-1"></i>Thêm slide
-                        </button>
-                    </div>
+            <div class="card border-0 shadow">
+                <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0 text-white">
+                        <i class="bx bx-images me-2"></i>
+                        Quản Lý Slide
+                    </h5>
+                    <button class="btn btn-light btn-sm" @click="resetForm()" data-bs-toggle="modal" data-bs-target="#slideModal">
+                        <i class="bx bx-plus me-1"></i>Thêm Slide
+                    </button>
                 </div>
                 <div class="card-body">
-                    <!-- Slides Grid -->
-                    <div class="row">
-                        <div class="col-md-4 mb-4" v-for="(item, index) in list_slide" :key="index">
-                            <div class="card h-100 border-0 shadow-sm">
-                                <img :src="item.hinh_anh" class="card-img-top" 
-                                    style="height: 200px; object-fit: cover;">
-                                <div class="card-body">
-                                    <h5 class="card-title fw-bold">{{ item.tieu_de }}</h5>
-                                    <p class="card-text text-muted">{{ item.mo_ta }}</p>
-                                    <div class="d-flex justify-content-between align-items-center">
-                                        <div class="form-check form-switch">
-                                            <input class="form-check-input" type="checkbox"
+                    <!-- Slides Table -->
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover">
+                            <thead class="bg-light">
+                                <tr class="align-middle text-center">
+                                    <th width="10%">#</th>
+                                    <th width="60%">Hình Ảnh</th>
+                                    <th width="20%">Trạng Thái</th>
+                                    <th width="10%">Hành Động</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="(item, index) in list_slide" :key="index" class="align-middle">
+                                    <td class="text-center">{{ index + 1 }}</td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <img :src="item.hinh_anh" class="img-thumbnail me-3" style="width: 150px; height: 90px; object-fit: cover;">
+                                            <div>
+                                                <div class="text-muted small">{{ item.hinh_anh }}</div>
+                                                <div class="text-muted small">ID: {{ item.id }}</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="text-center">
+                                        <div class="form-check form-switch d-flex justify-content-center">
+                                            <input class="form-check-input" type="checkbox" 
                                                 :checked="item.tinh_trang == 1"
                                                 @change="changeStatus(item)">
-                                            <label class="form-check-label">
-                                                {{ item.tinh_trang == 1 ? 'Đang hiển thị' : 'Đã ẩn' }}
+                                            <label class="form-check-label ms-2">
+                                                {{ item.tinh_trang == 1 ? 'Hiển thị' : 'Ẩn' }}
                                             </label>
                                         </div>
-                                        <div>
-                                            <button class="btn btn-primary btn-sm me-1" 
+                                    </td>
+                                    <td class="text-center">
+                                        <div class="btn-group" role="group">
+                                            <button class="btn btn-outline-primary btn-sm" 
                                                 @click="editItem(item)"
-                                                data-bs-toggle="modal" data-bs-target="#suaSlideModal">
+                                                data-bs-toggle="modal" data-bs-target="#slideModal">
                                                 <i class="bx bx-edit"></i>
                                             </button>
-                                            <button class="btn btn-danger btn-sm"
+                                            <button class="btn btn-outline-danger btn-sm"
                                                 @click="deleteItem(item)"
                                                 data-bs-toggle="modal" data-bs-target="#xoaSlideModal">
                                                 <i class="bx bx-trash"></i>
                                             </button>
                                         </div>
-                                    </div>
-                                </div>
-                                <div class="card-footer bg-light">
-                                    <small class="text-muted">
-                                        <i class="bx bx-sort me-1"></i>
-                                        Thứ tự: {{ item.thu_tu }}
-                                    </small>
-                                </div>
-                            </div>
-                        </div>
+                                    </td>
+                                </tr>
+                                <tr v-if="list_slide.length === 0">
+                                    <td colspan="4" class="text-center py-5 text-muted">
+                                        <i class="bx bx-image-alt display-4"></i>
+                                        <div class="mt-2">
+                                            <h6>Chưa có slide nào</h6>
+                                            <p class="mb-0">Nhấn "Thêm Slide" để tạo slide đầu tiên</p>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
             </div>
@@ -58,50 +78,69 @@
     </div>
 
     <!-- Add/Edit Modal -->
-    <div class="modal fade" :id="isEditing ? 'suaSlideModal' : 'themSlideModal'" tabindex="-1">
-        <div class="modal-dialog">
+    <div class="modal fade" id="slideModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
             <div class="modal-content">
                 <div class="modal-header bg-primary text-white">
-                    <h5 class="modal-title">{{ isEditing ? 'Cập Nhật Slide' : 'Thêm Slide Mới' }}</h5>
+                    <h5 class="modal-title text-white">
+                        <i class="bx bx-image me-2"></i>
+                        {{ isEditing ? 'Cập Nhật Slide' : 'Thêm Slide Mới' }}
+                    </h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">
-                    <div class="mb-3">
-                        <label class="form-label">Tiêu đề <span class="text-danger">*</span></label>
-                        <input type="text" class="form-control" v-model="form.tieu_de" required>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Mô tả</label>
-                        <textarea class="form-control" v-model="form.mo_ta" rows="3"></textarea>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Hình ảnh <span class="text-danger">*</span></label>
-                        <input type="text" class="form-control" v-model="form.hinh_anh" 
-                            placeholder="Nhập đường dẫn hình ảnh" required>
-                        <small class="text-muted">Kích thước đề xuất: 1920x600px</small>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Đường dẫn</label>
-                        <input type="text" class="form-control" v-model="form.link" 
-                            placeholder="Nhập đường dẫn khi click vào slide">
-                    </div>
                     <div class="row">
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label">Thứ tự <span class="text-danger">*</span></label>
-                            <input type="number" class="form-control" v-model="form.thu_tu" required>
+                        <div class="col-md-8">
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">
+                                    Hình ảnh <span class="text-danger">*</span>
+                                </label>
+                                <input type="text" class="form-control" v-model="form.hinh_anh" 
+                                    placeholder="Nhập đường dẫn hình ảnh">
+                                <div class="form-text">Ví dụ: https://example.com/image.jpg</div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Trạng thái</label>
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" v-model="form.tinh_trang" id="statusSwitch">
+                                    <label class="form-check-label" for="statusSwitch">
+                                        Hiển thị slide trên website
+                                    </label>
+                                </div>
+                                <div class="form-text">
+                                    {{ form.tinh_trang ? 'Slide sẽ hiển thị công khai' : 'Slide sẽ bị ẩn' }}
+                                </div>
+                            </div>
                         </div>
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label">Trạng thái</label>
-                            <div class="form-check form-switch mt-2">
-                                <input class="form-check-input" type="checkbox" v-model="form.tinh_trang">
-                                <label class="form-check-label">Hiển thị slide</label>
+                        
+                        <div class="col-md-4">
+                            <!-- Preview -->
+                            <div class="mb-3" v-if="form.hinh_anh">
+                                <label class="form-label fw-bold">Xem trước</label>
+                                <div class="border rounded p-2 bg-light">
+                                    <img :src="form.hinh_anh" class="img-fluid rounded" 
+                                        style="max-height: 200px; width: 100%; object-fit: cover;">
+                                </div>
+                            </div>
+                            
+                            <div v-else class="text-center text-muted py-5">
+                                <i class="bx bx-image display-4"></i>
+                                <div class="mt-2">
+                                    <small>Nhập đường dẫn hình ảnh để xem trước</small>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
-                    <button type="button" class="btn btn-primary" @click="saveSlide">
+                
+                <div class="modal-footer bg-light">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="bx bx-x me-1"></i>Đóng
+                    </button>
+                    <button type="button" class="btn btn-primary" @click="saveSlide" 
+                        :disabled="!form.hinh_anh">
+                        <i class="bx bx-save me-1"></i>
                         {{ isEditing ? 'Cập nhật' : 'Thêm mới' }}
                     </button>
                 </div>
@@ -114,19 +153,30 @@
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header bg-danger text-white">
-                    <h5 class="modal-title">Xóa Slide</h5>
+                    <h5 class="modal-title text-white">
+                        <i class="bx bx-trash me-2"></i>Xác Nhận Xóa
+                    </h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">
-                    <div class="alert alert-danger mb-0">
-                        Bạn có chắc chắn muốn xóa slide này?
-                        <br>
-                        Hành động này không thể hoàn tác!
+                    <div class="alert alert-warning">
+                        <div class="d-flex align-items-center">
+                            <i class="bx bx-error-circle fs-2 me-3 text-warning"></i>
+                            <div>
+                                <h6 class="mb-1">Bạn có chắc chắn muốn xóa slide này?</h6>
+                                <p class="mb-1"><strong>ID: {{ delete_slide.id }}</strong></p>
+                                <small class="text-muted">Hành động này không thể hoàn tác!</small>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
-                    <button type="button" class="btn btn-danger" @click="deleteSlide">Xác nhận xóa</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="bx bx-x me-1"></i>Hủy
+                    </button>
+                    <button type="button" class="btn btn-danger" @click="deleteSlide">
+                        <i class="bx bx-trash me-1"></i>Xác nhận xóa
+                    </button>
                 </div>
             </div>
         </div>
@@ -134,7 +184,7 @@
 </template>
 
 <script>
-import baseRequestAdmin from '../../../core/baseRequestAdmin';
+import axios from 'axios';
 
 export default {
     data() {
@@ -142,15 +192,12 @@ export default {
             list_slide: [],
             form: {
                 id: '',
-                tieu_de: '',
-                mo_ta: '',
                 hinh_anh: '',
-                link: '',
-                thu_tu: 0,
-                tinh_trang: true
+                tinh_trang: 1
             },
             delete_slide: {},
-            isEditing: false
+            isEditing: false,
+            loading: false
         }
     },
     mounted() {
@@ -158,102 +205,147 @@ export default {
     },
     methods: {
         loadData() {
-            baseRequestAdmin.get('admin/slide/data')
-                .then(res => {
-                    if (res.data.status) {
-                        this.list_slide = res.data.data;
-                    }
-                });
+            this.loading = true;
+            axios.get('http://127.0.0.1:8000/api/admin/slide/data', {
+                headers: {
+                    Authorization: 'Bearer ' + localStorage.getItem("token_admin")
+                }
+            })
+            .then(res => {
+                if (res.data.status) {
+                    this.list_slide = res.data.data;
+                } else {
+                    this.$toast.error(res.data.message);
+                }
+            })
+            .catch(res => {
+                if (res.response?.data?.errors) {
+                    const list = Object.values(res.response.data.errors);
+                    list.forEach((v, i) => {
+                        this.$toast.error(v[0]);
+                    });
+                } else {
+                    this.$toast.error(res.response?.data?.message || 'Có lỗi xảy ra');
+                }
+            })
+            .finally(() => {
+                this.loading = false;
+            });
         },
+
         editItem(item) {
             this.isEditing = true;
-            this.form = { ...item };
+            this.form = { 
+                ...item,
+                tinh_trang: item.tinh_trang == 1 ? 1 : 0
+            };
         },
+
         deleteItem(item) {
             this.delete_slide = item;
         },
+
         saveSlide() {
+            if (!this.form.hinh_anh) {
+                this.$toast.error('Vui lòng nhập đường dẫn hình ảnh');
+                return;
+            }
+
             const url = this.isEditing ? 'admin/slide/update' : 'admin/slide/create';
-            baseRequestAdmin.post(url, this.form)
-                .then(res => {
-                    if (res.data.status) {
-                        this.$toast.success(this.isEditing ? 'Cập nhật slide thành công' : 'Thêm slide thành công');
-                        this.loadData();
-                        this.resetForm();
-                        document.querySelector(`#${this.isEditing ? 'suaSlideModal' : 'themSlideModal'} .btn-close`).click();
-                    } else {
-                        this.$toast.error(res.data.message);
-                    }
-                })
-                .catch(err => {
-                    if (err.response?.data?.errors) {
-                        Object.values(err.response.data.errors).forEach(error => {
-                            this.$toast.error(error[0]);
-                        });
-                    }
-                });
-        },
-        deleteSlide() {
-            baseRequestAdmin.post('admin/slide/delete', { id: this.delete_slide.id })
-                .then(res => {
-                    if (res.data.status) {
-                        this.$toast.success('Xóa slide thành công');
-                        this.loadData();
-                        document.querySelector('#xoaSlideModal .btn-close').click();
-                    } else {
-                        this.$toast.error(res.data.message);
-                    }
-                });
-        },
-        changeStatus(item) {
-            baseRequestAdmin.post('admin/slide/change-status', { id: item.id })
-                .then(res => {
-                    if (res.data.status) {
-                        this.$toast.success('Cập nhật trạng thái thành công');
-                        this.loadData();
-                    } else {
-                        this.$toast.error(res.data.message);
-                    }
-                });
-        },
-        resetForm() {
-            this.form = {
-                id: '',
-                tieu_de: '',
-                mo_ta: '',
-                hinh_anh: '',
-                link: '',
-                thu_tu: 0,
-                tinh_trang: true
+            const payload = {
+                ...this.form,
+                tinh_trang: this.form.tinh_trang ? 1 : 0
             };
-            this.isEditing = false;
-        }
+
+            axios.post(`http://127.0.0.1:8000/api/${url}`, payload, {
+                headers: {
+                    Authorization: 'Bearer ' + localStorage.getItem("token_admin")
+                }
+            })
+            .then(res => {
+                if (res.data.status) {
+                    this.$toast.success(res.data.message);
+                    this.loadData();
+                    this.form = {
+                    };
+                    this.isEditing = false;
+                    document.querySelector('#slideModal .btn-close').click();
+                } else {
+                    this.$toast.error(res.data.message);
+                }
+            })
+            .catch(res => {
+                if (res.response?.data?.errors) {
+                    const list = Object.values(res.response.data.errors);
+                    list.forEach((v, i) => {
+                        this.$toast.error(v[0]);
+                    });
+                } else {
+                    this.$toast.error(res.response?.data?.message || 'Có lỗi xảy ra');
+                }
+            });
+        },
+
+        deleteSlide() {
+            axios.post('http://127.0.0.1:8000/api/admin/slide/delete', { 
+                id: this.delete_slide.id 
+            }, {
+                headers: {
+                    Authorization: 'Bearer ' + localStorage.getItem("token_admin")
+                }
+            })
+            .then(res => {
+                if (res.data.status) {
+                    this.$toast.success(res.data.message);
+                    this.loadData();
+                    document.querySelector('#xoaSlideModal .btn-close').click();
+                } else {
+                    this.$toast.error(res.data.message);
+                }
+            })
+            .catch(res => {
+                if (res.response?.data?.errors) {
+                    const list = Object.values(res.response.data.errors);
+                    list.forEach((v, i) => {
+                        this.$toast.error(v[0]);
+                    });
+                } else {
+                    this.$toast.error(res.response?.data?.message || 'Có lỗi xảy ra');
+                }
+            });
+        },
+
+        changeStatus(item) {
+            const payload = {
+                id: item.id,
+                tinh_trang: item.tinh_trang
+            };
+
+            axios.post('http://127.0.0.1:8000/api/admin/slide/change-status', payload, {
+                headers: {
+                    Authorization: 'Bearer ' + localStorage.getItem("token_admin")
+                }
+            })
+            .then(res => {
+                if (res.data.status) {
+                    this.$toast.success(res.data.message);
+                    this.loadData();
+                } else {
+                    this.$toast.error(res.data.message);
+                }
+            })
+            .catch(res => {
+                if (res.response?.data?.errors) {
+                    const list = Object.values(res.response.data.errors);
+                    list.forEach((v, i) => {
+                        this.$toast.error(v[0]);
+                    });
+                } else {
+                    this.$toast.error(res.response?.data?.message || 'Có lỗi xảy ra');
+                }
+                this.loadData();
+            });
+        },
     }
 }
 </script>
-
-<style scoped>
-.form-switch .form-check-input {
-    width: 3em;
-    height: 1.5em;
-    cursor: pointer;
-}
-
-.modal-body label.form-label {
-    font-weight: 500;
-}
-
-.form-control:focus,
-.form-select:focus {
-    border-color: #86b7fe;
-    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
-}
-
-.card {
-    transition: transform 0.2s ease;
-}
-
-.card:hover {
-    transform: translateY(-2px);
-}
-</style> 

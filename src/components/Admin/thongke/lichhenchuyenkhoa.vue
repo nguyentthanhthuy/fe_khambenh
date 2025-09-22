@@ -137,13 +137,17 @@ export default {
         }
       })
         .then(res => {
+          if (res.data.status) {
           this.lichHenData = res.data.data;
           this.arrayTenChuyenKhoa = res.data.array_ten_chuyen_khoa;
           this.arrayTongLichHen = res.data.array_tong_lich_hen;
           this.chartData.labels = this.arrayTenChuyenKhoa;
           this.chartData.datasets[0].data = this.arrayTongLichHen;
           this.loaded = true;
-          this.$toast.success('Tải dữ liệu thống kê thành công');
+          this.$toast.success(res.data.message);
+          } else {
+            this.$toast.error(res.data.message);
+          }
         })
         .catch((err) => {
           this.loaded = false;

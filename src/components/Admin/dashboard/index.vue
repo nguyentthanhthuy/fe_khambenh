@@ -1,78 +1,69 @@
 <template>
   <div>
     <!-- Statistics Cards -->
-    <div class="row row-cols-1 row-cols-md-2 row-cols-xl-4">
-      <div class="col">
-        <div class="card radius-10 border-start border-0 border-3 border-info">
-          <div class="card-body">
+    <div class="row g-4">
+      <div class="col-md-6 col-xl-3">
+        <div class="card shadow-sm border-0 bg-primary text-white">
+          <div class="card-body p-4">
             <div class="d-flex align-items-center">
-              <div class="text-wrap">
-                <p class="mb-0 text-secondary">Tổng lịch hẹn</p>
-                <h4 class="my-1 text-info">{{ stats.tong_lich_hen || 0 }}</h4>
-                <p class="mb-0 font-13 text-success">
-                  <i class="bx bxs-calendar"></i>
-                  <span>Tất cả các lịch hẹn</span>
-                </p>
+              <div class="flex-grow-1">
+                <p class="mb-1 text-white-50 small">TỔNG LỊCH HẸN</p>
+                <h3 class="mb-0 text-white fw-bold">{{ stats.tong_lich_hen || 0 }}</h3>
+                <small class="text-white-50">Tất cả các lịch hẹn</small>
               </div>
-              <div class="widgets-icons-2 rounded-circle bg-gradient-scooter text-white ms-auto">
-                <i class='bx bxs-calendar-check'></i>
+              <div class="bg-white bg-opacity-25 rounded-circle p-3">
+                <i class="bx bx-calendar-check fs-2 text-white"></i>
               </div>
             </div>
           </div>
         </div>
       </div>
-      <div class="col">
-        <div class="card radius-10 border-start border-0 border-3 border-danger">
-          <div class="card-body">
+      
+      <div class="col-md-6 col-xl-3">
+        <div class="card shadow-sm border-0 bg-danger text-white">
+          <div class="card-body p-4">
             <div class="d-flex align-items-center">
-              <div class="text-wrap">
-                <p class="mb-0 text-secondary">Lịch hẹn tháng này</p>
-                <h4 class="my-1 text-danger">{{ stats.lich_hen_thang_nay || 0 }}</h4>
-                <p class="mb-0 font-13 text-success">
-                  <i class="bx bxs-calendar-star"></i>
-                  <span>Trong tháng</span>
-                </p>
+              <div class="flex-grow-1">
+                <p class="mb-1 text-white-50 small">LỊCH HẸN THÁNG NÀY</p>
+                <h3 class="mb-0 text-white fw-bold">{{ stats.lich_hen_thang_nay || 0 }}</h3>
+                <small class="text-white-50">Trong tháng hiện tại</small>
               </div>
-              <div class="widgets-icons-2 rounded-circle bg-gradient-bloody text-white ms-auto">
-                <i class='bx bx-calendar'></i>
+              <div class="bg-white bg-opacity-25 rounded-circle p-3">
+                <i class="bx bx-calendar fs-2 text-white"></i>
               </div>
             </div>
           </div>
         </div>
       </div>
-      <div class="col">
-        <div class="card radius-10 border-start border-0 border-3 border-success">
-          <div class="card-body">
+      
+      <div class="col-md-6 col-xl-3">
+        <div class="card shadow-sm border-0 bg-success text-white">
+          <div class="card-body p-4">
             <div class="d-flex align-items-center">
-              <div class="text-wrap">
-                <p class="mb-0 text-secondary">Lịch hẹn thành công</p>
-                <h4 class="my-1 text-success">{{ stats.lich_hen_thanh_cong || 0 }}</h4>
-                <p class="mb-0 font-13 text-success">
-                  <i class="bx bxs-check-circle"></i>
-                  <span>{{ stats.ty_le_thanh_cong || 0 }}% tỷ lệ thành công</span>
-                </p>
+              <div class="flex-grow-1">
+                <p class="mb-1 text-white-50 small">LỊCH HẸN THÀNH CÔNG</p>
+                <h3 class="mb-0 text-white fw-bold">{{ stats.lich_hen_thanh_cong || 0 }}</h3>
+                <small class="text-white-50">{{ stats.ty_le_thanh_cong || 0 }}% tỷ lệ thành công</small>
               </div>
-              <div class="widgets-icons-2 rounded-circle bg-gradient-ohhappiness text-white ms-auto">
-                <i class='bx bxs-check-square'></i>
+              <div class="bg-white bg-opacity-25 rounded-circle p-3">
+                <i class="bx bx-check-circle fs-2 text-white"></i>
               </div>
             </div>
           </div>
         </div>
       </div>
-      <div class="col">
-        <div class="card radius-10 border-start border-0 border-3 border-warning">
-          <div class="card-body">
+      
+      <div class="col-md-6 col-xl-3">
+        <div class="card shadow-sm border-0 bg-warning text-dark">
+          <div class="card-body p-4">
             <div class="d-flex align-items-center">
-              <div class="text-wrap">
-                <p class="mb-0 text-secondary">Đánh giá trung bình</p>
-                <h4 class="my-1 text-warning">{{ stats.danh_gia_trung_binh || 0 }}/5</h4>
-                <p class="mb-0 font-13 text-warning">
-                  <i class="bx bxs-star"></i>
-                  <span>Mức độ hài lòng</span>
-                </p>
+              <div class="flex-grow-1">
+                <p class="mb-1 text-black-50 small">ĐÁNH GIÁ TRUNG BÌNH</p>
+                <h3 class="mb-0 fw-bold">{{ stats.danh_gia_trung_binh || 0 }}/5</h3>
+                <small class="text-black-50">Mức độ hài lòng</small>
               </div>
-              <div class="widgets-icons-2 rounded-circle bg-gradient-blooker text-white ms-auto">
-                <i class='bx bxs-star'></i>
+              <div class="bg-white bg-opacity-25 rounded-circle p-3">
+                <i class="bx bx-star fs-2"></i>
               </div>
             </div>
           </div>
@@ -80,20 +71,27 @@
       </div>
     </div>
 
-    <!-- Charts Row -->
-    <div class="row">
-      <div class="col-lg-12">
-        <div class="card">
-          <div class="card-body">
-            <div class="row">
-              <div class="col-lg-12 text-center">
-                <h3>Thống Kê Lịch Hẹn Tháng {{ currentMonth }}</h3>
+    <!-- Chart Section -->
+    <div class="row mt-5">
+      <div class="col-12">
+        <div class="card shadow-sm border-0">
+          <div class="card-header bg-white border-0 py-4">
+            <div class="d-flex align-items-center justify-content-between">
+              <div>
+                <h5 class="mb-1 fw-bold text-dark">
+                  <i class="bx bx-trending-up me-2 text-success"></i>
+                  Biểu Đồ Xu Hướng Lịch Hẹn
+                </h5>
+                <p class="text-muted small mb-0">Thống kê trực quan các loại lịch hẹn</p>
+              </div>
+              <div class="badge bg-success bg-opacity-10 text-success px-3 py-2">
+                <i class="bx bx-trending-up me-1 text-white"></i>
+                <span class="text-white">Đang hoạt động</span>
               </div>
             </div>
-            <hr>
-            <div style="height: 350px">
-              <Line v-if="chartData.labels.length > 0" :data="chartData" :options="chartOptions" />
-            </div>
+          </div>
+          <div class="card-body pt-2" style="height: 500px;">
+            <Line v-if="loaded" :data="chartData" :options="chartOptions" />
           </div>
         </div>
       </div>
@@ -103,60 +101,122 @@
 </template>
 
 <script>
-import { Bar, Line } from 'vue-chartjs'
-import {
-  Chart as ChartJS,
-  Title,
-  Tooltip,
-  Legend,
-  BarElement,
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement
-} from 'chart.js'
-
-ChartJS.register(
-  Title,
-  Tooltip,
-  Legend,
-  BarElement,
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement
-)
-
+import { Line } from 'vue-chartjs'
+import { Chart as ChartJS, Title, Tooltip, Legend, LineElement, PointElement, CategoryScale, LinearScale, Filler } from 'chart.js'
 import baseRequestAdmin from '../../../core/baseRequestAdmin'
+
+ChartJS.register(Title, Tooltip, Legend, LineElement, PointElement, CategoryScale, LinearScale, Filler)
 
 export default {
   name: 'AdminDashboard',
-  components: { Bar, Line },
+  components: { Line },
   data() {
     return {
+      loaded: false,
       stats: {},
-      begin: '',
-      end: '',
-      currentMonth: '',
-      currentYear: '',
       chartData: {
-        labels: [],
+        labels: ['Thành công', 'Chưa hoàn thành', 'Tháng này'],
         datasets: [{
-          label: 'Số lịch hẹn',
-          backgroundColor: '#27AE60',
-          borderColor: '#27AE60',
-          data: []
+          label: 'Lịch hẹn thành công',
+          data: [],
+          borderColor: '#28a745',
+          backgroundColor: 'rgba(40, 167, 69, 0.1)',
+          fill: true,
+          tension: 0.4,
+          pointBackgroundColor: '#28a745',
+          pointBorderColor: '#ffffff',
+          pointBorderWidth: 2,
+          pointRadius: 8,
+          pointHoverRadius: 12
+        }, {
+          label: 'Lịch hẹn chưa hoàn thành',
+          data: [],
+          borderColor: '#6c757d',
+          backgroundColor: 'rgba(108, 117, 125, 0.1)',
+          fill: true,
+          tension: 0.4,
+          pointBackgroundColor: '#6c757d',
+          pointBorderColor: '#ffffff',
+          pointBorderWidth: 2,
+          pointRadius: 8,
+          pointHoverRadius: 12
+        }, {
+          label: 'Lịch hẹn tháng này',
+          data: [],
+          borderColor: '#dc3545',
+          backgroundColor: 'rgba(220, 53, 69, 0.1)',
+          fill: true,
+          tension: 0.4,
+          pointBackgroundColor: '#dc3545',
+          pointBorderColor: '#ffffff',
+          pointBorderWidth: 2,
+          pointRadius: 8,
+          pointHoverRadius: 12
         }]
       },
       chartOptions: {
         responsive: true,
         maintainAspectRatio: false,
-        scales: {
-          y: {
-            beginAtZero: true,
-            ticks: {
-              stepSize: 1
+        interaction: {
+          intersect: false,
+          mode: 'index'
+        },
+        plugins: {
+          legend: {
+            display: true,
+            position: 'top',
+            align: 'end',
+            labels: {
+              usePointStyle: true,
+              padding: 25,
+              font: {
+                size: 14,
+                weight: 'bold'
+              }
             }
+          },
+          tooltip: {
+            backgroundColor: 'rgba(0, 0, 0, 0.8)',
+            titleColor: '#ffffff',
+            bodyColor: '#ffffff',
+            borderColor: '#ffffff',
+            borderWidth: 1,
+            cornerRadius: 8,
+            displayColors: true,
+            usePointStyle: true
+          }
+        },
+        scales: {
+          x: {
+            display: true,
+            grid: {
+              display: false
+            },
+            ticks: {
+              font: {
+                size: 12,
+                weight: 'bold'
+              }
+            }
+          },
+          y: {
+            display: true,
+            beginAtZero: true,
+            grid: {
+              color: 'rgba(0, 0, 0, 0.05)'
+            },
+            ticks: {
+              stepSize: 1,
+              font: {
+                size: 12,
+                weight: 'bold'
+              }
+            }
+          }
+        },
+        elements: {
+          line: {
+            borderWidth: 4
           }
         }
       }
@@ -164,128 +224,49 @@ export default {
   },
 
   mounted() {
-    this.initializeDates()
+    this.loaded = false
     this.loadDashboardData()
-    this.loadAppointmentData()
   },
 
   methods: {
-    initializeDates() {
-      const date = new Date()
-      const firstDay = new Date(date.getFullYear(), date.getMonth(), 2)
-      this.currentMonth = (date.getMonth() + 1).toString().padStart(2, '0')
-      this.currentYear = date.getFullYear()
-      this.begin = firstDay.toISOString().slice(0, 10)
-      this.end = date.toISOString().slice(0, 10)
-    },
-
-    formatNumber(num) {
-      if (!num) return 0
-      if (num >= 1000 && num < 1000000) {
-        return (num / 1000).toFixed(1) + 'K'
-      } else if (num >= 1000000 && num < 1000000000) {
-        return (num / 1000000).toFixed(1) + 'M'
-      } else if (num >= 1000000000) {
-        return (num / 1000000000).toFixed(1) + 'B'
-      }
-      return num
-    },
-
-    formatCurrency(value) {
-      return new Intl.NumberFormat('vi-VN', {
-        style: 'currency',
-        currency: 'VND'
-      }).format(value)
-    },
-
-    formatDateTime(datetime) {
-      if (!datetime) return ''
-      return new Date(datetime).toLocaleString('vi-VN')
-    },
-
-    async loadDashboardData() {
-      baseRequestAdmin.get('admin/thong-ke/tong-quan')
+    loadDashboardData() {
+      this.loaded = false
+      baseRequestAdmin.get('admin/dashboard/data')
         .then(res => {
-            this.stats = res.data.data
-        })
-        .catch(error => {
-          console.error('Error loading dashboard data:', error)
-        })
-    },
-
-    async loadAppointmentData() {
-      baseRequestAdmin.get(`admin/thong-ke/lich-hen/${this.begin}/${this.end}`)
-        .then(res => {
-          if (res.data.status) {
-            this.chartData = {
-              ...this.chartData,
-              labels: res.data.labels || [],
-              datasets: [{
-                ...this.chartData.datasets[0],
-                data: res.data.data || []
-              }]
+            if (res.data.message) {
+                this.stats = {
+                    tong_lich_hen: res.data.tong_lich_hen,
+                    lich_hen_thang_nay: res.data.lich_hen_thang_nay,
+                    lich_hen_thanh_cong: res.data.lich_hen_thanh_cong,
+                    ty_le_thanh_cong: res.data.ty_le_thanh_cong,
+                    danh_gia_trung_binh: res.data.danh_gia_trung_binh
+                }
+                
+                // Update chart data for line chart
+                const totalAppointments = this.stats.tong_lich_hen || 0
+                const successfulAppointments = this.stats.lich_hen_thanh_cong || 0
+                const pendingAppointments = totalAppointments - successfulAppointments
+                const monthlyAppointments = this.stats.lich_hen_thang_nay || 0
+                
+                // Each dataset represents one line in the chart
+                this.chartData.datasets[0].data = [successfulAppointments, 0, 0] // Thành công
+                this.chartData.datasets[1].data = [0, pendingAppointments, 0]    // Chưa hoàn thành  
+                this.chartData.datasets[2].data = [0, 0, monthlyAppointments]     // Tháng này
+                
+                this.loaded = true
+                this.$toast.success('Tải dữ liệu dashboard thành công')
             }
-          }
         })
         .catch(error => {
-          console.error('Error loading appointment data:', error)
+            this.loaded = false
+            if (error.response?.data?.message) {
+                this.$toast.error(error.response.data.message)
+            } else {
+                console.error('Error loading dashboard data:', error)
+                this.$toast.error('Có lỗi khi tải dữ liệu dashboard')
+            }
         })
     }
   }
 }
 </script>
-
-<style scoped>
-.widgets-icons-2 {
-  width: 50px;
-  height: 50px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-}
-
-.widgets-icons-2 i {
-  font-size: 27px;
-}
-
-.bg-gradient-scooter {
-  background: #17ead9;
-  background: -webkit-linear-gradient(45deg, #17ead9, #6078ea);
-  background: linear-gradient(45deg, #17ead9, #6078ea);
-}
-
-.bg-gradient-bloody {
-  background: #f54ea2;
-  background: -webkit-linear-gradient(45deg, #f54ea2, #ff7676);
-  background: linear-gradient(45deg, #f54ea2, #ff7676);
-}
-
-.bg-gradient-ohhappiness {
-  background: #00b09b;
-  background: -webkit-linear-gradient(45deg, #00b09b, #96c93d);
-  background: linear-gradient(45deg, #00b09b, #96c93d);
-}
-
-.bg-gradient-blooker {
-  background: #ffdf40;
-  background: -webkit-linear-gradient(45deg, #ffdf40, #ff8359);
-  background: linear-gradient(45deg, #ffdf40, #ff8359);
-}
-
-.radius-10 {
-  border-radius: 10px;
-}
-
-.card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  word-wrap: break-word;
-  background-color: #fff;
-  background-clip: border-box;
-  border: 0 solid rgba(0, 0, 0, 0.125);
-  border-radius: 0.25rem;
-}
-</style>

@@ -46,6 +46,7 @@
                                 <th class="text-center">Bệnh Nhân</th>
                                 <th class="text-center">Thời Gian</th>
                                 <th class="text-center">Lý Do Khám</th>
+                                <th class="text-center">Thanh Toán</th>
                                 <th class="text-center">Trạng Thái</th>
                                 <th class="text-center">Action</th>
                             </tr>
@@ -58,6 +59,11 @@
                                     <td class="align-middle">{{ value.ten_benh_nhan }}</td>
                                     <td class="align-middle text-center">{{ formatThoiGian(value.thoi_gian_bat_dau, value.thoi_gian_ket_thuc) }}</td>
                                     <td class="align-middle">{{ value.ly_do_kham }}</td>
+                                    <td class="align-middle text-center">
+                                        <button v-if="value.is_thanh_toan === 0" class="btn btn-warning w-100">Chưa thanh toán</button>
+                                        <button v-else-if="value.is_thanh_toan === 1" class="btn btn-success w-100">Đã thanh toán</button>
+                                        <button v-else-if="value.is_thanh_toan === 2" class="btn btn-danger w-100">Đã huỷ</button>
+                                    </td>
                                     <td class="align-middle text-center">
                                         <button v-if="value.tinh_trang == 0" class="btn btn-warning" style="width: 120px;" @click="changeStatus(value)">Chờ xác nhận</button>
                                         <button v-else-if="value.tinh_trang == 1" class="btn btn-primary" style="width: 120px;" 
@@ -407,6 +413,25 @@ export default {
                 .then((res) => {
                     if (res.data.status) {
                         this.list_lich_hen = res.data.data;
+                    } else {
+                        this.$toast.error(res.data.message);
+                    }
+                })
+                .catch((res) => {
+                    const list = Object.values(res.response.data.errors);
+                    list.forEach((v) => {
+                        this.$toast.error(v[0]);
+                    });
+                });
+        },
+        changeStatus(value) {
+            baseRequestAdmin.post('admin/lich-hen/change-status', value)
+                .then((res) => {
+                    if (res.data.status) {
+                        this.$toast.success(res.data.message);
+                        this.loadData();
+                    } else {
+                        this.$toast.error(res.data.message);
                     }
                 })
                 .catch((res) => {
@@ -438,6 +463,8 @@ export default {
                 .then((res) => {
                     if (res.data.status) {
                         this.list_benh_nhan = res.data.data;
+                    } else {
+                        this.$toast.error(res.data.message);
                     }
                 })
                 .catch((res) => {
@@ -452,6 +479,8 @@ export default {
                 .then((res) => {
                     if (res.data.status) {
                         this.list_bac_si = res.data.data;
+                    } else {
+                        this.$toast.error(res.data.message);
                     }
                 })
                 .catch((res) => {
