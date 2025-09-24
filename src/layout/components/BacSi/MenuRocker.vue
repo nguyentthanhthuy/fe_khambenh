@@ -13,15 +13,6 @@
         <nav class="navbar navbar-expand-xl w-100">
             <ul class="navbar-nav justify-content-start flex-grow-1 gap-1">
                 <li class="nav-item">
-                    <router-link to="/bac-si/home">
-                        <a class="nav-link" href="/bac-si/home">
-                            <div class="parent-icon"><i class="bx bx-home"></i>
-                            </div>
-                            <div class="menu-title">Dashboard</div>
-                        </a>
-                    </router-link>
-                </li>
-                <li class="nav-item">
                     <router-link to="/bac-si/lich-hen">
                         <a class="nav-link" href="/bac-si/lich-hen">
                             <div class="parent-icon"><i class="bx bx-calendar"></i>

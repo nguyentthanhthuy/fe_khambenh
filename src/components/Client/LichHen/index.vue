@@ -49,7 +49,7 @@
                                     <i class="fa-solid fa-money-bill-wave text-success fs-4 me-3"></i>
                                     <div>
                                         <div class="fw-semibold text-muted small">ĐƠN GIÁ KHÁM</div>
-                                        <div class="fw-bold text-danger fs-5">{{ formatMoney(item.don_gia_kham) }}
+                                        <div class="fw-bold text-danger fs-5">{{ formatMoney(item.tong_tien) }}
                                         </div>
                                     </div>
                                 </div>
@@ -65,7 +65,7 @@
                             <button class="btn btn-outline-success" v-if="item.is_thanh_toan && item.tinh_trang !== 2">
                                 <i class="fa-solid fa-check me-2"></i>Đã thanh toán lịch hẹn
                             </button>
-                            <button class="btn btn-outline-danger"
+                            <button @click="HuyLichHen(item.id)" class="btn btn-outline-danger"
                                 v-if="(item.tinh_trang === 0 || item.tinh_trang === 1) && !item.is_thanh_toan">
                                 <i class="fa-solid fa-times me-2"></i>Hủy lịch hẹn lịch hẹn
                             </button>
@@ -159,7 +159,7 @@
                                                     <div>
                                                         <small class="fw-bold">ĐƠN GIÁ KHÁM</small>
                                                         <div class="fw-bold fs-5">
-                                                            {{ formatMoney(chi_tiet_lich_hen.don_gia_kham) }}
+                                                            {{ formatMoney(chi_tiet_lich_hen.tong_tien) }}
                                                         </div>
                                                     </div>
                                                 </div>
@@ -243,7 +243,7 @@
                                         <div class="d-flex justify-content-between align-items-center">
                                             <span class="fw-bold">Tổng tiền:</span>
                                             <span class="fw-bold fs-5 text-success">
-                                                {{ formatMoney(chi_tiet_lich_hen.don_gia_kham) }}
+                                                {{ formatMoney(chi_tiet_lich_hen.tong_tien) }}
                                             </span>
                                         </div>
                                     </div>
@@ -264,8 +264,8 @@
                                     <!-- QR Code -->
                                     <div class="mb-3">
                                         <div class="border rounded p-3 bg-white d-inline-block">
-                                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=BANK_TRANSFER_INFO"
-                                                alt="QR Code" class="img-fluid" style="width: 200px; height: 200px;">
+                                            <img :src="`https://img.vietqr.io/image/mbbank-1910061030119-qr_only.jpg?amount=${chi_tiet_lich_hen.tong_tien}&addInfo=TTKB${chi_tiet_lich_hen.id}`"
+                                                alt="QR Code thanh toán" class="img-fluid" style="width: 200px; height: 200px;" >
                                         </div>
                                     </div>
 
@@ -273,20 +273,20 @@
                                     <div class="alert alert-info">
                                         <div class="text-start">
                                             <div class="mb-2">
-                                                <strong>Ngân hàng:</strong> Vietcombank
+                                                <strong>Ngân hàng:</strong> MB BANK
                                             </div>
                                             <div class="mb-2">
-                                                <strong>Số tài khoản:</strong> 1234567890
+                                                <strong>Số tài khoản:</strong> 1910061030119
                                             </div>
                                             <div class="mb-2">
-                                                <strong>Chủ tài khoản:</strong> PHONG KHAM ABC
+                                                <strong>Chủ tài khoản:</strong> LE THANH TRUONG
                                             </div>
                                             <div class="mb-2">
-                                                <strong>Số tiền:</strong> {{ formatMoney(chi_tiet_lich_hen.don_gia_kham)
+                                                <strong>Số tiền:</strong> {{ formatMoney(chi_tiet_lich_hen.tong_tien)
                                                 }}
                                             </div>
                                             <div>
-                                                <strong>Nội dung:</strong> THANHTOAN {{ chi_tiet_lich_hen.id }}
+                                                <strong>Nội dung:</strong> TTKB{{ chi_tiet_lich_hen.id }}
                                             </div>
                                         </div>
                                     </div>
@@ -357,29 +357,9 @@ export default {
                 currency: 'VND'
             }).format(amount);
         },
-        ThanhToanLichHen() {
-            baseRequestBenhNhan.post('benh-nhan/thanh-toan-lich-hen', {
-                headers: {
-                    Authorization: "Bearer " + localStorage.getItem("token_benh_nhan"),
-                },
-            })
-                .then((res) => {
-                    if (res.data.status) {
-                        this.$toast.success(res.data.message);
-                        this.loadData();
-                    } else {
-                        this.$toast.error(res.data.message);
-                    }
-                })
-                .catch((err) => {
-                    const listErr = err.response.data.errors;
-                    Object.values(listErr).forEach((error) => {
-                        this.$toast.error(error[0]);
-                    });
-                });
-        },
-        HuyLichHen() {
-            baseRequestBenhNhan.post('benh-nhan/huy-lich-hen', {
+        HuyLichHen(id) {
+            const payload = { id };
+            baseRequestBenhNhan.post('benh-nhan/huy-lich-kham', payload, {
                 headers: {
                     Authorization: "Bearer " + localStorage.getItem("token_benh_nhan"),
                 },
