@@ -330,12 +330,6 @@ const routes = [
     beforeEnter: checkBacSi,
   },
   {
-    path: "/bac-si/home",
-    component: () => import("../components/BacSi/Dashboard/index.vue"),
-    meta: { layout: "bac-si" },
-    beforeEnter: checkBacSi,
-  },
-  {
     path: "/bac-si/lich-hen",
     component: () => import("../components/BacSi/LichHen/index.vue"),
     meta: { layout: "bac-si" },
