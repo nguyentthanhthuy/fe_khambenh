@@ -5,6 +5,9 @@
                 <div class="card-header d-flex justify-content-between align-items-center">
                     <h4 class="mt-2">Danh Sách Bệnh Nhân</h4>
                     <div>
+                        <button v-on:click="xuatExcel()" class="btn btn-danger me-2">
+                            <i class='bx bx-plus me-1'></i>Xuất Excel
+                        </button>
                         <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#themMoiModal">
                             <i class='bx bx-plus me-1'></i>Thêm Mới
                         </button>
@@ -249,7 +252,7 @@
                                             <p><span>Ngày Sinh:</span> <b>{{ formatDate(view_lich_su_kham.ngay_sinh)
                                                     }}</b></p>
                                             <p><span>Giới Tính:</span> <b>{{ view_lich_su_kham.gioi_tinh == 1 ? 'Nam' :
-                                                    'Nữ' }}</b></p>
+                                                'Nữ' }}</b></p>
                                             <p><span>Địa Chỉ:</span> <b>{{ view_lich_su_kham.dia_chi }}</b></p>
                                         </div>
                                     </div>
@@ -284,7 +287,7 @@
                                     <td class="text-center">{{ formatDate(value.ngay_dat_hen) }}</td>
                                     <td class="text-center align-middle">
                                         {{ formatTime(value.thoi_gian_bat_dau) }} - {{
-                                        formatTime(value.thoi_gian_ket_thuc) }}
+                                            formatTime(value.thoi_gian_ket_thuc) }}
                                     </td>
                                     <td class="align-middle">{{ value.ly_do_kham }}</td>
                                     <td class="align-middle">
@@ -315,7 +318,7 @@
 
 <script>
 import baseRequestAdmin from '../../../core/baseRequestAdmin';
-
+import axios from 'axios';
 export default {
     data() {
         return {
@@ -485,6 +488,25 @@ export default {
             const hour = parts[0].padStart(2, '0');
             const minute = parts[1].padStart(2, '0');
             return `${hour}:${minute}`;
+        },
+        xuatExcel() {
+            var token = localStorage.getItem("token_admin");
+            axios
+                .post('http://localhost:8000/api/admin/benh-nhan/export-excel', this.timKiem, {
+                    responseType: 'blob',
+                    headers: {
+                        Authorization: "Bearer " + token,
+                    },
+                })
+                .then((res) => {
+                    const url = window.URL.createObjectURL(new Blob([res.data]));
+                    const a = document.createElement("a");
+                    a.href = url;
+                    a.download = "orders.xlsx";
+                    a.click();
+                    URL.revokeObjectURL(url);
+
+                })
         }
     }
 };

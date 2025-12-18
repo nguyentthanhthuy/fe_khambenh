@@ -206,6 +206,14 @@ const routes = [
     beforeEnter: checkAdmin,
   },
   {
+    path: "/admin/kiem-tra-phieu-dat-lich",
+    component: () => import("../components/Admin/KiemTraPhieuDatLich/index.vue"),
+    meta: {
+      layout: "admin",
+    },
+    beforeEnter: checkAdmin,
+  },
+  {
     path: "/admin/thong-ke/lich-hen-chuyen-khoa",
     component: () => import("../components/Admin/thongke/lichhenchuyenkhoa.vue"),
     meta: {
@@ -295,6 +303,23 @@ const routes = [
   {
     path: "/admin/lich-hen",
     component: () => import("../components/Admin/lichhen/index.vue"),
+    meta: {
+      layout: "admin",
+    },
+    beforeEnter: checkAdmin,
+  },
+  {
+    path: "/admin/bill/:id",
+    component: () => import("../components/Admin/Bill/index.vue"),
+    meta: {
+      layout: "blank",
+    },
+    props :true,
+    beforeEnter: checkAdmin,
+  },
+  {
+    path: "/admin/hoa-don",
+    component: () => import("../components/Admin/HoaDon/index.vue"),
     meta: {
       layout: "admin",
     },

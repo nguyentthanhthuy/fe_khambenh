@@ -10,8 +10,9 @@
             <div class="toggle-icon ms-auto"><i class='bx bx-arrow-to-left'></i>
             </div>
         </div>
-        <nav class="navbar navbar-expand-xl w-100">
-            <ul class="navbar-nav justify-content-start flex-grow-1 gap-1">
+        <nav class="navbar navbar-expand-xl w-100 ">
+            <div class="container-fluid">
+                <ul class="navbar-nav justify-content-start flex-grow-1 gap-1">
                 <!-- Dashboard -->
                 <li class="nav-item">
                     <router-link to="/admin/dashboard" class="nav-link">
@@ -120,6 +121,22 @@
                         </li>
                     </ul>
                 </li>
+                <!-- hÓA ĐƠN -->
+                <li class="nav-item">
+                    <router-link to="/admin/hoa-don" class="nav-link">
+                        <div class="parent-icon"><i class="bx bx-calendar"></i></div>
+                        <div class="menu-title"> Hóa đơn</div>
+                    </router-link>
+                </li>
+
+                <!-- Kiểm tra phiếu đặt lịch -->
+                <li class="nav-item">
+                    <router-link to="/admin/kiem-tra-phieu-dat-lich" class="nav-link">
+                        <div class="parent-icon"><i class="bx bx-calendar"></i></div>
+                        <div class="menu-title">Kiểm tra phiếu đặt lịch</div>
+                        
+                    </router-link>
+                </li>
 
                 <!-- Thống kê & Báo cáo -->
                 <li class="nav-item dropdown">
@@ -163,6 +180,8 @@
                     </ul>
                 </li>
             </ul>
+            </div>
+            
         </nav>
     </div>
 </template>
